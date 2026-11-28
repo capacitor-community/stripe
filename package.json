@@ -23,6 +23,9 @@
   },
   "homepage": "https://docs.rdlabo.dev/projects/capacitor-stripe",
   "devDependencies": {
+    "@capacitor/android": "9.0.0-rc.1",
+    "@capacitor/core": "9.0.0-rc.1",
+    "@capacitor/ios": "9.0.0-rc.1",
     "np": "^10.2.0",
     "write-pkg": "^6.0.0"
   },

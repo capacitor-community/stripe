@@ -33,24 +33,10 @@ jobs:
           cache: npm
           cache-dependency-path: "**/package-lock.json"
         id: setup_node
-      - name: Use cached node_modules
-        uses: actions/cache@v4
-        with:
-          path: ~/.npm
-          key:
-            ${{ runner.os }}-node-${{ steps.setup_node.outputs.node-version }}-npm-${{ hashFiles('**/package-lock.json')
-            }}-v2
-      - name: Build Payment package
-        run: npm install && npm run build
-        working-directory: ./packages/payment
-      - name: Build Identity package
-        run: npm install && npm run build
-        working-directory: ./packages/identity
-      - name: Build Terminal package
-        run: npm install && npm run build
-        working-directory: ./packages/terminal
-      - name: Build Billing package
-        run: npm run build --workspace packages/billing
+      - name: Install workspace dependencies
+        run: npm ci
+      - name: Build plugin packages
+        run: npm run build
       - name: Cache Angular
         uses: actions/cache@v5
         with:
@@ -101,16 +87,8 @@ jobs:
           cache: npm
           cache-dependency-path: "**/package-lock.json"
         id: setup_node
-      - name: Use cached node_modules
-        uses: actions/cache@v4
-        with:
-          path: node_modules
-          key:
-            ${{ runner.os }}-node-${{ steps.setup_node.outputs.node-version }}-npm-${{ hashFiles('**/package-lock.json')
-            }}-v1
-      - name: npm install
-        run: npm install
-        working-directory: ./packages/payment
+      - name: Install workspace dependencies
+        run: npm ci
       - name: verify
         run: npm run verify:android
         working-directory: ./packages/payment
@@ -137,16 +115,8 @@ jobs:
           cache: npm
           cache-dependency-path: "**/package-lock.json"
         id: setup_node
-      - name: Use cached node_modules
-        uses: actions/cache@v4
-        with:
-          path: node_modules
-          key:
-            ${{ runner.os }}-node-${{ steps.setup_node.outputs.node-version }}-npm-${{ hashFiles('**/package-lock.json')
-            }}-v1
-      - name: npm install
-        run: npm install
-        working-directory: ./packages/identity
+      - name: Install workspace dependencies
+        run: npm ci
       - name: verify
         run: npm run verify:android
         working-directory: ./packages/identity
@@ -173,16 +143,8 @@ jobs:
           cache: npm
           cache-dependency-path: "**/package-lock.json"
         id: setup_node
-      - name: Use cached node_modules
-        uses: actions/cache@v4
-        with:
-          path: node_modules
-          key:
-            ${{ runner.os }}-node-${{ steps.setup_node.outputs.node-version }}-npm-${{ hashFiles('**/package-lock.json')
-            }}-v1
-      - name: npm install
-        run: npm install
-        working-directory: ./packages/terminal
+      - name: Install workspace dependencies
+        run: npm ci
       - name: verify
         run: npm run verify:android
         working-directory: ./packages/terminal
@@ -204,16 +166,8 @@ jobs:
           cache: npm
           cache-dependency-path: "**/package-lock.json"
         id: setup_node
-      - name: Use cached node_modules
-        uses: actions/cache@v4
-        with:
-          path: node_modules
-          key:
-            ${{ runner.os }}-node-${{ steps.setup_node.outputs.node-version }}-npm-${{ hashFiles('**/package-lock.json')
-            }}-v1
-      - name: npm install
-        run: npm install
-        working-directory: ./packages/payment
+      - name: Install workspace dependencies
+        run: npm ci
       - name: verify
         run: npm run verify:ios
         working-directory: ./packages/payment
@@ -242,16 +196,8 @@ jobs:
           cache: npm
           cache-dependency-path: "**/package-lock.json"
         id: setup_node
-      - name: Use cached node_modules
-        uses: actions/cache@v4
-        with:
-          path: node_modules
-          key:
-            ${{ runner.os }}-node-${{ steps.setup_node.outputs.node-version }}-npm-${{ hashFiles('**/package-lock.json')
-            }}-v1
-      - name: npm install
-        run: npm install
-        working-directory: ./packages/identity
+      - name: Install workspace dependencies
+        run: npm ci
       - name: verify
         run: npm run verify:ios
         working-directory: ./packages/identity
@@ -273,16 +219,8 @@ jobs:
           cache: npm
           cache-dependency-path: "**/package-lock.json"
         id: setup_node
-      - name: Use cached node_modules
-        uses: actions/cache@v4
-        with:
-          path: node_modules
-          key:
-            ${{ runner.os }}-node-${{ steps.setup_node.outputs.node-version }}-npm-${{ hashFiles('**/package-lock.json')
-            }}-v1
-      - name: npm install
-        run: npm install
-        working-directory: ./packages/terminal
+      - name: Install workspace dependencies
+        run: npm ci
       - name: verify
         run: npm run verify:ios
         working-directory: ./packages/terminal
