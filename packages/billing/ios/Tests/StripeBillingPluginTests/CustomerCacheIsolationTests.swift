@@ -29,7 +29,17 @@ private class OfflineEntitlementsProtocol: URLProtocol {
 @MainActor
 final class CustomerCacheIsolationTests: XCTestCase {
     private final class AuthenticatedPlugin: StripeBillingPlugin {
-        override func notifyListeners(_ eventName: String, data: [String: Any]?) {
+        func observeBillingEvents() {
+            for eventName in ["customerSessionRequested", "entitlementsChanged"] {
+                let listener = CAPPluginCall(callbackId: eventName, methodName: "addListener",
+                                             options: ["eventName": eventName], success: { [weak self] result, _ in
+                    self?.handleBillingEvent(eventName, data: result?.data)
+                }, error: { XCTFail($0?.message ?? "Listener rejected") })!
+                addListener(listener)
+            }
+        }
+
+        private func handleBillingEvent(_ eventName: String, data: [String: Any]?) {
             if eventName == "customerSessionRequested", let id = data?["requestId"] as? String {
                 let options: JSObject = [
                     "requestId": id,
@@ -59,6 +69,7 @@ final class CustomerCacheIsolationTests: XCTestCase {
             Entitlement(id: "ent_old", feature: "feat_old", lookupKey: "old_customer_premium")
         ], forKey: LocalCacheKeys.entitlements)
         let plugin = AuthenticatedPlugin()
+        plugin.observeBillingEvents()
         let initialized = await invoke(plugin.initialize, options: ["publishableKey": "pk_test_placeholder"])
         XCTAssertTrue(initialized)
         let fetched = await invoke(plugin.getActiveEntitlements, options: ["forceRefresh": true])
