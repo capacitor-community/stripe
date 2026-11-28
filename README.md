@@ -46,18 +46,18 @@ npx cap sync
 
 Follow the selected package's setup guide for its native permissions, wallet settings, or web dependencies. Web Payment requires `@stripe/stripe-js@^9.17.0` and `stripe-pwa-elements@^4.1.0`; the [web quick start](packages/payment/docs/vanilla-js.md) covers registration. The React provider is optional and initializes **Payment only**. Billing requires a Stripe account enabled for the upstream private preview and has no CocoaPods, Android, or web implementation.
 
-For Capacitor v7, use plugin v7. The v8 guides describe the code in this repository; use the matching release/tag when working with an older version.
+For Capacitor v7, use plugin v7. This branch targets Capacitor 9.0.0-rc.1 or later. Use the matching v8 release for Capacitor 8.
 
 ## Platform and SDK requirements
 
 | Package  | Android minimum | iOS minimum                                  | Default Stripe Android SDK | Default Stripe iOS SDK                                                                      | Web SDK                                      |
 | -------- | --------------- | -------------------------------------------- | -------------------------- | ------------------------------------------------------------------------------------------- | -------------------------------------------- |
-| Payment  | API 24          | 15.0                                         | 23.26.x                    | SPM 26.15.1 / CocoaPods 26.15.0                                                             | Stripe.js 9.17.x / stripe-pwa-elements 4.1.x |
-| Identity | API 24          | 15.0                                         | 23.26.x                    | SPM 26.15.1 / CocoaPods 26.15.0                                                             | Stripe.js 10.3.x                             |
-| Terminal | API 26          | 15.0; Tap to Pay has additional requirements | 5.8.x                      | 5.8.x                                                                                       | terminal-js 0.26.x                           |
-| Billing  | Unsupported     | 15.0, SPM only                               | —                          | Pinned experimental revision; see [integration guide](packages/billing/docs/integration.md) | Unsupported                                  |
+| Payment  | API 26          | 16.0                                         | 23.26.x                    | SPM 26.15.1 / CocoaPods 26.15.0                                                             | Stripe.js 9.17.x / stripe-pwa-elements 4.1.x |
+| Identity | API 26          | 16.0                                         | 23.26.x                    | SPM 26.15.1 / CocoaPods 26.15.0                                                             | Stripe.js 10.3.x                             |
+| Terminal | API 26          | 16.0; Tap to Pay has additional requirements | 5.8.x                      | 5.8.x                                                                                       | terminal-js 0.26.x                           |
+| Billing  | Unsupported     | 16.0, SPM only                               | —                          | Pinned experimental revision; see [integration guide](packages/billing/docs/integration.md) | Unsupported                                  |
 
-The Android plugins default to `compileSdkVersion = 36` and `targetSdkVersion = 36`. If you install more than one plugin, your app must satisfy the highest minimum (API 26 when using Terminal).
+The Android plugins compile against SDK 37 and require API 26 or later.
 
 Optional Android SDK overrides are `stripeAndroidVersion` (Payment), `identityVersion` (Identity), and `stripeterminalCoreVersion`, `stripeterminalTapToPayVersion`, and `stripeterminalAppOnDevicesVersion` (Terminal). Keep Terminal versions aligned and check upstream compatibility before overriding them.
 

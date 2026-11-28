@@ -4,20 +4,20 @@ code: []
 scrollActiveLine: []
 ---
 
-Install `@capacitor-community/stripe` and synchronize the native projects. Capacitor 8 registers the plugin automatically, so you do not edit `MainActivity` or add a manual `registerPlugin` call.
+Install `@capacitor-community/stripe` and synchronize the native projects. Capacitor 9 registers the plugin automatically, so you do not edit `MainActivity` or add a manual `registerPlugin` call.
 
 ```bash
 npm install @capacitor-community/stripe
 npx cap sync
 ```
 
-This guide targets plugin v8 with Capacitor 8. Web also needs the compatible `@stripe/stripe-js` and `stripe-pwa-elements` peer dependencies. Keep the Stripe secret key on your server only. See [Server Integration](https://docs.rdlabo.dev/projects/capacitor-stripe/docs/server-integration).
+This guide targets the Capacitor 9 version of the plugin. Web also needs the compatible `@stripe/stripe-js` and `stripe-pwa-elements` peer dependencies. Keep the Stripe secret key on your server only. See [Server Integration](https://docs.rdlabo.dev/projects/capacitor-stripe/docs/server-integration).
 
 | Requirement             | Minimum |
 | ----------------------- | ------- |
-| Capacitor               | 8       |
-| iOS                     | 15.0    |
-| Android `minSdkVersion` | 24      |
+| Capacitor               | 9       |
+| iOS                     | 16.0    |
+| Android `minSdkVersion` | 26      |
 
 ## Android configuration
 

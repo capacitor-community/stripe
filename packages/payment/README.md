@@ -1,6 +1,6 @@
 # @capacitor-community/stripe
 
-In-app payments with PaymentSheet, PaymentFlow, Apple Pay, and Google Pay for Capacitor 8 applications.
+In-app payments with PaymentSheet, PaymentFlow, Apple Pay, and Google Pay for Capacitor 9 applications.
 
 <!-- rdlabo-docs-omit -->
 
@@ -14,7 +14,7 @@ npm install @capacitor-community/stripe
 npx cap sync
 ```
 
-Requires iOS 15+ or Android API 24+. Web needs compatible `@stripe/stripe-js@^9.17.0` and `stripe-pwa-elements@^4.1.0` peers; web card modals differ from the native Stripe UI. Wallet availability depends on the platform and device.
+Requires iOS 16+ or Android API 26+. Web needs compatible `@stripe/stripe-js@^9.17.0` and `stripe-pwa-elements@^4.1.0` peers; web card modals differ from the native Stripe UI. Wallet availability depends on the platform and device.
 
 ## Usage
 

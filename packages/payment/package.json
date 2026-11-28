@@ -2,7 +2,7 @@
   "name": "@capacitor-community/stripe",
   "version": "8.4.0",
   "engines": {
-    "node": ">=22.0.0"
+    "node": ">=24.0.0"
   },
   "description": "Stripe SDK bindings for Capacitor Applications",
   "main": "dist/plugin.cjs.js",
@@ -23,6 +23,7 @@
   "files": [
     "android/src/main/",
     "android/build.gradle",
+    "android/proguard-rules.pro",
     "dist/",
     "ios/Sources",
     "ios/Tests",
@@ -63,9 +64,9 @@
     "update:elements": "npm i stripe-pwa-elements@latest && cd demo/angular && npm i stripe-pwa-elements@latest"
   },
   "devDependencies": {
-    "@capacitor/android": "^8.0.0",
-    "@capacitor/core": "^8.0.0",
-    "@capacitor/ios": "^8.0.0",
+    "@capacitor/android": "9.0.0-rc.1",
+    "@capacitor/core": "9.0.0-rc.1",
+    "@capacitor/ios": "9.0.0-rc.1",
     "@ionic/eslint-config": "^0.4.0",
     "@ionic/prettier-config": "^4.0.0",
     "@ionic/swiftlint-config": "^2.0.0",
@@ -82,7 +83,7 @@
     "typescript": "^5.9.3"
   },
   "peerDependencies": {
-    "@capacitor/core": ">=8.0.0",
+    "@capacitor/core": ">=9.0.0-rc.1",
     "@stripe/stripe-js": "^9.17.0",
     "react": "^17.0.0 || ^18.0.0",
     "stripe-pwa-elements": "^4.1.0"
