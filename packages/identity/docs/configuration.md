@@ -11,13 +11,13 @@ npm install @capacitor-community/stripe-identity
 npx cap sync
 ```
 
-`@capacitor-community/stripe-identity` v8 presents Stripe Identity Verification Sheet on iOS, Android, and Web.
+`@capacitor-community/stripe-identity` v9 presents Stripe Identity Verification Sheet on iOS, Android, and Web.
 
 | Requirement             | Minimum |
 | ----------------------- | ------- |
-| Capacitor               | 8       |
-| iOS                     | 15.0    |
-| Android `minSdkVersion` | 24      |
+| Capacitor               | 9 RC    |
+| iOS                     | 16.0    |
+| Android `minSdkVersion` | 26      |
 
 ## Web configuration
 

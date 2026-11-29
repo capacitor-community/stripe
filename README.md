@@ -37,33 +37,33 @@ Keep Stripe secret keys on the backend. A device's completed/presented result up
 
 ## Install and configure
 
-Use plugin v8 with Capacitor v8. For example, to add Payment:
+Install the plugin release that matches your Capacitor major version. For example, once plugin v9 is published:
 
 ```sh
-npm install @capacitor-community/stripe@8
+npm install @capacitor-community/stripe@9
 npx cap sync
 ```
 
-Follow the selected package's setup guide for its native permissions, wallet settings, or web dependencies. Web Payment requires `@stripe/stripe-js@^9.17.0` and `stripe-pwa-elements@^4.1.0`; the [web quick start](packages/payment/docs/vanilla-js.md) covers registration. The React provider is optional and initializes **Payment only**. Billing requires a Stripe account enabled for the upstream private preview and has no CocoaPods, Android, or web implementation.
+Follow the selected package's setup guide for its native permissions, wallet settings, or web dependencies. Install `stripe-pwa-elements@^4.1.4` for Web Payment and register its components during startup. See the [web quick start](packages/payment/docs/vanilla-js.md). The React provider is optional and initializes **Payment only**. Billing requires a Stripe account enabled for the upstream private preview and has no CocoaPods, Android, or web implementation.
 
 For Capacitor v7, use plugin v7. This branch targets Capacitor 9.0.0-rc.1 or later. Use the matching v8 release for Capacitor 8.
 
 ## Platform and SDK requirements
 
-| Package  | Android minimum | iOS minimum                                  | Default Stripe Android SDK | Default Stripe iOS SDK                                                                      | Web SDK                                      |
-| -------- | --------------- | -------------------------------------------- | -------------------------- | ------------------------------------------------------------------------------------------- | -------------------------------------------- |
-| Payment  | API 26          | 16.0                                         | 23.26.x                    | SPM 26.15.1 / CocoaPods 26.15.0                                                             | Stripe.js 9.17.x / stripe-pwa-elements 4.1.x |
-| Identity | API 26          | 16.0                                         | 23.26.x                    | SPM 26.15.1 / CocoaPods 26.15.0                                                             | Stripe.js 10.3.x                             |
-| Terminal | API 26          | 16.0; Tap to Pay has additional requirements | 5.8.x                      | 5.8.x                                                                                       | terminal-js 0.26.x                           |
-| Billing  | Unsupported     | 16.0, SPM only                               | —                          | Pinned experimental revision; see [integration guide](packages/billing/docs/integration.md) | Unsupported                                  |
+| Package  | Android minimum | iOS minimum                                  | Default Stripe Android SDK | Default Stripe iOS SDK                                                                      | Web SDK                                   |
+| -------- | --------------- | -------------------------------------------- | -------------------------- | ------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| Payment  | API 26          | 16.0                                         | 23.26.x                    | SPM 26.16.1 / CocoaPods 26.15.0                                                             | stripe-pwa-elements 4.1.4 (Stripe.js 9.x) |
+| Identity | API 26          | 16.0                                         | 23.26.x                    | SPM 26.16.1 / CocoaPods 26.15.0                                                             | Stripe.js 10.4.x                          |
+| Terminal | API 26          | 16.0; Tap to Pay has additional requirements | 6.0.x                      | SPM 6.0.0 / CocoaPods 5.8.0                                                                 | terminal-js 0.26.x                        |
+| Billing  | Unsupported     | 16.0, SPM only                               | —                          | Pinned experimental revision; see [integration guide](packages/billing/docs/integration.md) | Unsupported                               |
 
 The Android plugins compile against SDK 37 and require API 26 or later.
 
 Optional Android SDK overrides are `stripeAndroidVersion` (Payment), `identityVersion` (Identity), and `stripeterminalCoreVersion`, `stripeterminalTapToPayVersion`, and `stripeterminalAppOnDevicesVersion` (Terminal). Keep Terminal versions aligned and check upstream compatibility before overriding them.
 
-Payment and Identity stay below Stripe iOS 26.16, whose [SPM manifest requires Swift tools 6.1](https://github.com/stripe/stripe-ios-spm/blob/26.16.1/Package.swift). Their CocoaPods dependencies stay on 26.15.0 because [26.15.1 removed CocoaPods distribution](https://github.com/stripe/stripe-ios/blob/26.15.1/CHANGELOG.md). Terminal stays below 6.0: [iOS 6.0 requires iOS 16](https://github.com/stripe/stripe-terminal-ios/releases/tag/6.0.0), and [Android 6.0 updates Kotlin to 2.3.21](https://github.com/stripe/stripe-terminal-android/blob/6.0.0/CHANGELOG.md).
+Payment and Identity use Stripe iOS 26.16.1 with Swift Package Manager. CocoaPods resolves 26.15.0, the [last Stripe iOS release distributed through CocoaPods](https://github.com/stripe/stripe-ios/blob/26.15.1/CHANGELOG.md). Terminal uses SDK 6.0 on Android and Swift Package Manager. Existing CocoaPods integrations use Terminal 5.8.0. See the [Stripe Terminal migration guide](https://docs.stripe.com/terminal/references/sdk-migration-guide).
 
-Web Payment stays on Stripe.js 9 because [Stripe.js 10 removed Payment Request Button](https://github.com/stripe/stripe-js/releases/tag/v10.0.0). Identity's Stripe.js dependency is independent. When overriding Identity to an older Android SDK, check that SDK's AGP compatibility.
+Identity supports Stripe.js 10.4 and 9.17. The Payment web dialogs and wallets use the Stripe instance supplied by stripe-pwa-elements 4.1.4, which depends on Stripe.js 9.x for its Payment Request Button. Apps using both plugins on one page should install `@stripe/stripe-js@^9.17.0` as the Angular demo does, so both flows use the same browser script. [Stripe.js 10 removed that button](https://github.com/stripe/stripe-js/releases/tag/v10.0.0).
 
 ### Existing CocoaPods projects
 

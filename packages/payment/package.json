@@ -84,9 +84,8 @@
   },
   "peerDependencies": {
     "@capacitor/core": ">=9.0.0-rc.1",
-    "@stripe/stripe-js": "^9.17.0",
     "react": "^17.0.0 || ^18.0.0",
-    "stripe-pwa-elements": "^4.1.0"
+    "stripe-pwa-elements": "^4.1.4"
   },
   "prettier": "@ionic/prettier-config",
   "swiftlint": "@ionic/swiftlint-config",

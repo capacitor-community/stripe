@@ -14,8 +14,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/stripe/stripe-ios-spm.git",
       "state" : {
-        "revision" : "64c15e98b8d4ef52b24db12aa7d97de02769e0b0",
-        "version" : "26.15.1"
+        "revision" : "c04f16dcf52a4853ebf84baee4b17ed2af2fc323",
+        "version" : "26.16.1"
       }
     },
     {
@@ -23,8 +23,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/stripe/stripe-terminal-ios.git",
       "state" : {
-        "revision" : "c027d6dc2258c774412cb7933cbb959488c16b63",
-        "version" : "5.8.0"
+        "revision" : "79cfb3225553a7a5cceb8325f1c1f9087f792128",
+        "version" : "6.0.0"
       }
     }
   ],

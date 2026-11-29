@@ -128,15 +128,14 @@ class TerminalMappers {
         return items
     }
 
-    class func mapToSimulateReaderUpdate(_ update: String) -> SimulateReaderUpdate {
+    class func mapToTestReaderUpdate(_ update: String) -> TestReaderUpdate? {
         switch update {
-        case "UPDATE_AVAILABLE": return SimulateReaderUpdate.available
-        case "NONE": return SimulateReaderUpdate.none
-        case "RANDOM": return SimulateReaderUpdate.random
-        case "REQUIRED": return SimulateReaderUpdate.required
-        case "LOW_BATTERY": return SimulateReaderUpdate.lowBattery
-        case "LOW_BATTERY_SUCCEED_CONNECT": return SimulateReaderUpdate.lowBatterySucceedConnect
-        default: return SimulateReaderUpdate.none
+        case "UPDATE_AVAILABLE": return .available(.firmware)
+        case "REQUIRED": return .required(.firmware)
+        case "RANDOM": return .random()
+        case "LOW_BATTERY": return .lowBattery()
+        case "LOW_BATTERY_SUCCEED_CONNECT": return .lowBatterySucceedConnect()
+        default: return nil
         }
     }
 

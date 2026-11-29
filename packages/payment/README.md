@@ -14,7 +14,7 @@ npm install @capacitor-community/stripe
 npx cap sync
 ```
 
-Requires iOS 16+ or Android API 26+. Web needs compatible `@stripe/stripe-js@^9.17.0` and `stripe-pwa-elements@^4.1.0` peers; web card modals differ from the native Stripe UI. Wallet availability depends on the platform and device.
+Requires iOS 16+ or Android API 26+. Web requires `stripe-pwa-elements@^4.1.4` for its card and wallet dialogs. Wallet availability depends on the platform and device.
 
 ## Usage
 
@@ -917,10 +917,10 @@ Apple Pay shipping-contact data.
 | Prop                            | Type                                              | Description                                                    | Since |
 | ------------------------------- | ------------------------------------------------- | -------------------------------------------------------------- | ----- |
 | **`paymentIntentClientSecret`** | <code>string</code>                               | Client secret of the PaymentIntent to confirm with Google Pay. | 3.2.0 |
-| **`paymentSummaryItems`**       | <code>{ label: string; amount: number; }[]</code> | Web only. Requires stripe-pwa-elements ^4.1.0.                 | 3.2.0 |
-| **`merchantIdentifier`**        | <code>string</code>                               | Web only. Requires stripe-pwa-elements ^4.1.0.                 | 3.2.0 |
-| **`countryCode`**               | <code>string</code>                               | Web only. Requires stripe-pwa-elements ^4.1.0.                 | 3.2.0 |
-| **`currency`**                  | <code>string</code>                               | Web only. Requires stripe-pwa-elements ^4.1.0.                 | 3.2.0 |
+| **`paymentSummaryItems`**       | <code>{ label: string; amount: number; }[]</code> | Web only. Requires stripe-pwa-elements ^4.1.4.                 | 3.2.0 |
+| **`merchantIdentifier`**        | <code>string</code>                               | Web only. Requires stripe-pwa-elements ^4.1.4.                 | 3.2.0 |
+| **`countryCode`**               | <code>string</code>                               | Web only. Requires stripe-pwa-elements ^4.1.4.                 | 3.2.0 |
+| **`currency`**                  | <code>string</code>                               | Web only. Requires stripe-pwa-elements ^4.1.4.                 | 3.2.0 |
 
 
 #### CreatePaymentFlowOption

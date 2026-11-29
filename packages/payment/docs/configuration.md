@@ -11,7 +11,7 @@ npm install @capacitor-community/stripe
 npx cap sync
 ```
 
-This guide targets the Capacitor 9 version of the plugin. Web also needs the compatible `@stripe/stripe-js` and `stripe-pwa-elements` peer dependencies. Keep the Stripe secret key on your server only. See [Server Integration](https://docs.rdlabo.dev/projects/capacitor-stripe/docs/server-integration).
+This guide targets the Capacitor 9 version of the plugin. Web requires the `stripe-pwa-elements` peer dependency. Keep the Stripe secret key on your server only. See [Server Integration](https://docs.rdlabo.dev/projects/capacitor-stripe/docs/server-integration).
 
 | Requirement             | Minimum |
 | ----------------------- | ------- |
@@ -42,7 +42,7 @@ For PayPal, 3D Secure, and other redirect-based payment methods, register a cust
 
 ## Web configuration
 
-Install `@stripe/stripe-js@^9.17.0` and `stripe-pwa-elements@^4.1.0`, then call `defineCustomElements()` once during bootstrap. Serve the app over HTTPS in development and production.
+Install `stripe-pwa-elements@^4.1.4`, then call `defineCustomElements()` once during bootstrap. Serve the app over HTTPS in development and production.
 
 - [Vanilla JS Quick start](https://docs.rdlabo.dev/projects/capacitor-stripe/docs/vanilla-js)
 - [Angular Quick start](https://docs.rdlabo.dev/projects/capacitor-stripe/docs/angular)

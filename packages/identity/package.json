@@ -85,6 +85,6 @@
     }
   },
   "dependencies": {
-    "@stripe/stripe-js": "^10.3.0"
+    "@stripe/stripe-js": "^9.17.0 || ^10.4.0"
   }
 }
