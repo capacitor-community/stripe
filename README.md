@@ -50,7 +50,7 @@ For web payments, also install `stripe-pwa-elements@^5.3.0` and register its com
 
 After installing your selected packages, run `npx cap sync` once for your native projects. For an iOS-only Billing app, run `npx cap sync ios`. Billing requires Swift Package Manager and a Stripe account with BillingSDK private preview access.
 
-For Capacitor 8 or 7 apps, use the matching plugin major version.
+For Capacitor 8 apps, use the v8 packages. For Capacitor 7 apps, Payment, Identity, and Terminal have v7 releases. Billing starts at v8.3.0.
 
 ## Platform and SDK requirements
 
