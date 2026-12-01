@@ -7,6 +7,7 @@ public class StripeTerminal: NSObject, DiscoveryDelegate, TerminalDelegate, Read
     private final class DiscoveryToken {}
 
     weak var plugin: StripeTerminalPlugin?
+    private var testReaderUpdate: TestReaderUpdate?
     private let apiClient = APIClient()
 
     var discoverCancelable: Cancelable?
@@ -28,7 +29,7 @@ public class StripeTerminal: NSObject, DiscoveryDelegate, TerminalDelegate, Read
         self.isTest = call.getBool("isTest", true)
         if self.isInitialize == false {
             apiClient.initialize(plugin: self.plugin, tokenProviderEndpoint: call.getString("tokenProviderEndpoint", ""))
-            Terminal.initWithTokenProvider(apiClient)
+            Terminal.initWithTokenProvider(apiClient, delegate: self, offlineDelegate: nil, logLevel: .none, localeConfig: .cardLanguagePreferenceIfAvailable)
         }
         self.isInitialize = true
         self.plugin?.notifyListeners(TerminalEvents.Loaded.rawValue, data: [:])
@@ -158,16 +159,17 @@ public class StripeTerminal: NSObject, DiscoveryDelegate, TerminalDelegate, Read
         let reader: JSObject = call.getObject("reader")!
         let serialNumber: String = reader["serialNumber"] as! String
 
-        let connectionConfig = try! TapToPayConnectionConfigurationBuilder.init(delegate: self, locationId: self.locationId!)
-            .setMerchantDisplayName(merchantDisplayName ?? nil)
-            .setOnBehalfOf(onBehalfOf ?? nil)
-            .setAutoReconnectOnUnexpectedDisconnect(autoReconnectOnUnexpectedDisconnect)
-            .build()
-
         guard let foundReader = self.discoveredReadersList?.first(where: { $0.serialNumber == serialNumber }) else {
             call.reject("reader is not match from descovered readers.")
             return
         }
+
+        let connectionConfig = try! TapToPayConnectionConfigurationBuilder.init(delegate: self, locationId: self.locationId!)
+            .setMerchantDisplayName(merchantDisplayName ?? nil)
+            .setOnBehalfOf(onBehalfOf ?? nil)
+            .setAutoReconnectOnUnexpectedDisconnect(autoReconnectOnUnexpectedDisconnect)
+            .setTestReaderUpdate(foundReader.simulated ? testReaderUpdate : nil)
+            .build()
 
         Terminal.shared.connectReader(foundReader, connectionConfig: connectionConfig) { reader, error in
             if let reader = reader {
@@ -217,6 +219,7 @@ public class StripeTerminal: NSObject, DiscoveryDelegate, TerminalDelegate, Read
 
         let config = try! BluetoothConnectionConfigurationBuilder(delegate: self, locationId: self.locationId!)
             .setAutoReconnectOnUnexpectedDisconnect(autoReconnectOnUnexpectedDisconnect)
+            .setTestReaderUpdate(foundReader.simulated ? testReaderUpdate : nil)
             .build()
 
         Terminal.shared.connectReader(foundReader, connectionConfig: config) { reader, error in
@@ -282,8 +285,7 @@ public class StripeTerminal: NSObject, DiscoveryDelegate, TerminalDelegate, Read
     }
 
     public func setSimulatorConfiguration(_ call: CAPPluginCall) {
-        // { update?: SimulateReaderUpdate; simulatedCard?: SimulatedCardType; simulatedTipAmount?: number; }
-        Terminal.shared.simulatorConfiguration.availableReaderUpdate = TerminalMappers.mapToSimulateReaderUpdate(call.getString("update", "UPDATE_AVAILABLE"))
+        testReaderUpdate = TerminalMappers.mapToTestReaderUpdate(call.getString("update", "UPDATE_AVAILABLE"))
         Terminal.shared.simulatorConfiguration.simulatedCard = SimulatedCard(type: SimulatedCardType(rawValue: TerminalMappers.mapToCardType(type: call.getString("simulatedCard", "VISA")))!)
         if let tipAmount = call.getInt("simulatedTipAmount") {
             Terminal.shared.simulatorConfiguration.simulatedTipAmount = (tipAmount) as NSNumber
@@ -479,49 +481,27 @@ public class StripeTerminal: NSObject, DiscoveryDelegate, TerminalDelegate, Read
         self.plugin?.notifyListeners(TerminalEvents.UnexpectedReaderDisconnect.rawValue, data: ["reader": self.convertReaderInterface(reader: reader)])
     }
 
-    /*
-     * localMobile
-     */
-
+    // Terminal 5.8 (CocoaPods) uses the tapToPayReader selectors. Terminal 6
+    // sends these events through the shared reader delegate methods below.
     public func tapToPayReader(_ reader: Reader, didStartInstallingUpdate update: ReaderSoftwareUpdate, cancelable: Cancelable?) {
-        self.installUpdateCancelable = cancelable
-        self.plugin?.notifyListeners(TerminalEvents.StartInstallingUpdate.rawValue, data: [
-            "update": self.convertReaderSoftwareUpdate(update: update)
-        ])
+        self.reader(reader, didStartInstallingUpdate: update, cancelable: cancelable)
     }
 
     public func tapToPayReader(_ reader: Reader, didReportReaderSoftwareUpdateProgress progress: Float) {
-        self.plugin?.notifyListeners(TerminalEvents.ReaderSoftwareUpdateProgress.rawValue, data: ["progress": progress])
+        self.reader(reader, didReportReaderSoftwareUpdateProgress: progress)
     }
 
     public func tapToPayReader(_ reader: Reader, didFinishInstallingUpdate update: ReaderSoftwareUpdate?, error: Error?) {
-        if (error) != nil {
-            self.plugin?.notifyListeners(TerminalEvents.FinishInstallingUpdate.rawValue, data: [
-                "error": error!.localizedDescription
-            ])
-            return
-        }
-        self.plugin?.notifyListeners(TerminalEvents.FinishInstallingUpdate.rawValue, data: [
-            "update": self.convertReaderSoftwareUpdate(update: update!)
-        ])
+        self.reader(reader, didFinishInstallingUpdate: update, error: error)
     }
 
-    public func tapToPayReader(_ reader: Reader, didRequestReaderInput inputOptions: ReaderInputOptions = []) {
-        self.plugin?.notifyListeners(TerminalEvents.RequestReaderInput.rawValue, data: ["options": TerminalMappers.mapFromReaderInputOptions(inputOptions), "message": inputOptions.rawValue])
+    public func tapToPayReader(_ reader: Reader, didRequestReaderInput inputOptions: ReaderInputOptions) {
+        self.reader(reader, didRequestReaderInput: inputOptions)
     }
 
     public func tapToPayReader(_ reader: Reader, didRequestReaderDisplayMessage displayMessage: ReaderDisplayMessage) {
-        let result = TerminalMappers.mapFromReaderDisplayMessage(displayMessage)
-
-        self.plugin?.notifyListeners(TerminalEvents.RequestDisplayMessage.rawValue, data: [
-            "messageType": result,
-            "message": displayMessage.rawValue
-        ])
+        self.reader(reader, didRequestReaderDisplayMessage: displayMessage)
     }
-
-    /*
-     * bluetooth
-     */
 
     public func reader(_: Reader, didReportAvailableUpdate update: ReaderSoftwareUpdate) {
         self.plugin?.notifyListeners(TerminalEvents.ReportAvailableUpdate.rawValue, data: [
@@ -541,15 +521,15 @@ public class StripeTerminal: NSObject, DiscoveryDelegate, TerminalDelegate, Read
     }
 
     public func reader(_: Reader, didFinishInstallingUpdate update: ReaderSoftwareUpdate?, error: Error?) {
-        if (error) != nil {
-            self.plugin?.notifyListeners(TerminalEvents.FinishInstallingUpdate.rawValue, data: [
-                "error": error!.localizedDescription
-            ])
-            return
+        let data: [String: Any]
+        if let error {
+            data = ["error": error.localizedDescription]
+        } else if let update {
+            data = ["update": self.convertReaderSoftwareUpdate(update: update)]
+        } else {
+            data = [:]
         }
-        self.plugin?.notifyListeners(TerminalEvents.FinishInstallingUpdate.rawValue, data: [
-            "update": self.convertReaderSoftwareUpdate(update: update!)
-        ])
+        self.plugin?.notifyListeners(TerminalEvents.FinishInstallingUpdate.rawValue, data: data)
     }
 
     public func reader(_: Reader, didRequestReaderInput inputOptions: ReaderInputOptions = []) {

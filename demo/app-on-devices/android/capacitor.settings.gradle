@@ -2,8 +2,9 @@
 include ':capacitor-android'
 project(':capacitor-android').projectDir = new File('../node_modules/@capacitor/android/capacitor')
 
+
 include ':capacitor-community-stripe-terminal'
-project(':capacitor-community-stripe-terminal').projectDir = new File('../../../packages/terminal/android')
+project(':capacitor-community-stripe-terminal').projectDir = new File('../node_modules/@capacitor-community/stripe-terminal/android')
 
 include ':capacitor-app'
 project(':capacitor-app').projectDir = new File('../node_modules/@capacitor/app/android')

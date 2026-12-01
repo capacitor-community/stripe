@@ -10,11 +10,11 @@ Stripe Identity SDK bindings for Capacitor Applications.
 ## Install
 
 ```bash
-npm install @capacitor-community/stripe-identity
+npm install @capacitor-community/stripe-identity@next
 npx cap sync
 ```
 
-Requires Capacitor 8. Native builds require iOS 15+ or Android API 24+. Web uses Stripe.js. Follow [Configuration](docs/configuration.md) for iOS camera usage and the primary App Icon, Android Material Components theme, and web initialization.
+Requires Capacitor 9.0.0 or later. Native builds require iOS 16+ or Android API 26+. Web uses Stripe.js. Follow [Configuration](docs/configuration.md) for iOS camera usage and the primary App Icon, Android Material Components theme, and web initialization.
 
 ## Usage
 

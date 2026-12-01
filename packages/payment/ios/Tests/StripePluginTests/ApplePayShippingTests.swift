@@ -10,10 +10,13 @@ final class ApplePayShippingTests: XCTestCase {
     private final class RecordingPlugin: StripePlugin {
         var shippingEvents: [[String: Any]] = []
 
-        override func notifyListeners(_ eventName: String, data: [String: Any]?) {
-            if eventName == ApplePayEvents.DidSelectShippingContact.rawValue {
-                shippingEvents.append(data ?? [:])
-            }
+        func observeShippingEvents() {
+            let event = ApplePayEvents.DidSelectShippingContact.rawValue
+            let listener = CAPPluginCall(callbackId: event, methodName: "addListener",
+                                         options: ["eventName": event], success: { [weak self] result, _ in
+                self?.shippingEvents.append(result?.data ?? [:])
+            }, error: { XCTFail($0?.message ?? "Listener rejected") })!
+            addListener(listener)
         }
     }
 
@@ -24,6 +27,7 @@ final class ApplePayShippingTests: XCTestCase {
     private func prepare(allowedCountries: [String] = []) {
         executor = ApplePayExecutor()
         plugin = RecordingPlugin()
+        plugin.observeShippingEvents()
         executor.plugin = plugin
         let options: JSObject = [
             "paymentIntentClientSecret": "pi_test_secret",

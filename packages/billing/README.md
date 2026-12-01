@@ -1,11 +1,11 @@
 # @capacitor-community/stripe-billing
 
-Experimental, optional Stripe BillingSDK integration for **iOS 15+ / Capacitor 8**. Supports subscription buy buttons, Customer Sessions, active entitlements, and the Customer Portal. It does not add BillingSDK to the Payment, Identity, or Terminal packages.
+Experimental, optional Stripe BillingSDK integration for **iOS 16+ / Capacitor 9**. Supports subscription buy buttons, Customer Sessions, active entitlements, and the Customer Portal. It does not add BillingSDK to the Payment, Identity, or Terminal packages.
 
 ## Installation
 
 ```sh
-npm install @capacitor-community/stripe-billing
+npm install @capacitor-community/stripe-billing@next
 npx cap sync ios
 ```
 
@@ -40,7 +40,7 @@ For a one-tap test experience, use the [Angular Billing demo](../../demo/angular
 <docgen-api>
 <!--Update the source file JSDoc comments and rerun docgen to update the docs below-->
 
-Experimental, iOS 15+ and Swift Package Manager only. Android/web are unsupported.
+Experimental, iOS 16+ and Swift Package Manager only. Android/web are unsupported.
 
 ### initialize(...)
 
