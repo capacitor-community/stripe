@@ -7,7 +7,7 @@ scrollActiveLine: []
 Install `@capacitor-community/stripe` and synchronize the native projects. Capacitor 9 registers the plugin automatically, so you do not edit `MainActivity` or add a manual `registerPlugin` call.
 
 ```bash
-npm install @capacitor-community/stripe
+npm install --save-exact @capacitor-community/stripe@9.0.0-0
 npx cap sync
 ```
 

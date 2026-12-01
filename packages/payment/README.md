@@ -10,7 +10,7 @@ In-app payments with PaymentSheet, PaymentFlow, Apple Pay, and Google Pay for Ca
 ## Install
 
 ```bash
-npm install @capacitor-community/stripe@next
+npm install --save-exact @capacitor-community/stripe@9.0.0-0
 npx cap sync
 ```
 
