@@ -14,6 +14,8 @@ npm install --save-exact @capacitor-community/stripe-identity@9.0.0-0
 npx cap sync
 ```
 
+For a Capacitor 8 app, install the v8 plugin with `npm install @capacitor-community/stripe-identity@8`, then run the same sync command.
+
 Requires Capacitor 9.0.0 or later. Native builds require iOS 16+ or Android API 26+. Web uses Stripe.js. Follow [Configuration](docs/configuration.md) for iOS camera usage and the primary App Icon, Android Material Components theme, and web initialization.
 
 ## Usage

@@ -9,6 +9,8 @@ npm install --save-exact @capacitor-community/stripe-billing@9.0.0-0
 npx cap sync ios
 ```
 
+For a Capacitor 8 app, install the v8 plugin with `npm install @capacitor-community/stripe-billing@8`, then run the same sync command.
+
 Use **Swift Package Manager**. The upstream SDK does not ship a CocoaPods specification; CocoaPods, Android, and web are not supported by this package. Guard calls with `Capacitor.getPlatform() === 'ios'`. Unsupported platforms reject calls as unimplemented.
 
 The upstream [BillingSDK](https://github.com/stripe-samples/billing-ios-sdk) is experimental and requires access to Stripe's private preview APIs. Its dependency is pinned to revision `02416cf6bb57fa9ede1786ea8ac127ea05fa9b87` because upstream has no release tags. This API may change with the preview. See [integration and backend example](docs/integration.md).

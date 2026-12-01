@@ -11,6 +11,8 @@ npm install --save-exact @capacitor-community/stripe-terminal@9.0.0-0
 npx cap sync
 ```
 
+For a Capacitor 8 app, install the v8 plugin with `npm install @capacitor-community/stripe-terminal@8`, then run the same sync command.
+
 This guide targets plugin v9 with Capacitor 9. Official demos:
 
 - [Tap to Pay / Internet / Bluetooth](https://github.com/capacitor-community/stripe/tree/main/demo/angular)

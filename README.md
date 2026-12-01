@@ -39,12 +39,12 @@ Keep Stripe secret keys on the backend. A device's completed/presented result up
 
 For a Capacitor 9 app, run the command for each integration you use. These commands pin the plugin prerelease `9.0.0-0`. The `next` tag tracks subsequent prereleases.
 
-| Integration | Install |
-| --- | --- |
-| [Payment setup](packages/payment/docs/configuration.md) | `npm install --save-exact @capacitor-community/stripe@9.0.0-0` |
-| [Identity setup](packages/identity/docs/configuration.md) | `npm install --save-exact @capacitor-community/stripe-identity@9.0.0-0` |
-| [Terminal setup](packages/terminal/docs/configuration.md) | `npm install --save-exact @capacitor-community/stripe-terminal@9.0.0-0` |
-| [Billing setup](packages/billing/docs/integration.md) | `npm install --save-exact @capacitor-community/stripe-billing@9.0.0-0` |
+| Integration | Capacitor 9 prerelease | Capacitor 8 |
+| --- | --- | --- |
+| [Payment setup](packages/payment/docs/configuration.md) | `npm install --save-exact @capacitor-community/stripe@9.0.0-0` | `npm install @capacitor-community/stripe@8` |
+| [Identity setup](packages/identity/docs/configuration.md) | `npm install --save-exact @capacitor-community/stripe-identity@9.0.0-0` | `npm install @capacitor-community/stripe-identity@8` |
+| [Terminal setup](packages/terminal/docs/configuration.md) | `npm install --save-exact @capacitor-community/stripe-terminal@9.0.0-0` | `npm install @capacitor-community/stripe-terminal@8` |
+| [Billing setup](packages/billing/docs/integration.md) | `npm install --save-exact @capacitor-community/stripe-billing@9.0.0-0` | `npm install @capacitor-community/stripe-billing@8` |
 
 For web payments, also install `stripe-pwa-elements@^5.3.0` and register its components at startup. The React provider initializes Payment only. [Web Payment setup](packages/payment/docs/vanilla-js.md)
 

@@ -11,6 +11,8 @@ npm install --save-exact @capacitor-community/stripe@9.0.0-0
 npx cap sync
 ```
 
+For a Capacitor 8 app, install the v8 plugin with `npm install @capacitor-community/stripe@8`, then run the same sync command.
+
 This guide targets the Capacitor 9 version of the plugin. Web requires the `stripe-pwa-elements` peer dependency. Keep the Stripe secret key on your server only. See [Server Integration](https://docs.rdlabo.dev/projects/capacitor-stripe/docs/server-integration).
 
 | Requirement             | Minimum |
