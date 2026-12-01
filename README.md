@@ -44,7 +44,7 @@ npm install @capacitor-community/stripe@next
 npx cap sync
 ```
 
-Follow the selected package's setup guide for its native permissions, wallet settings, or web dependencies. Install `stripe-pwa-elements@^4.1.4` for Web Payment and register its components during startup. See the [web quick start](packages/payment/docs/vanilla-js.md). The React provider is optional and initializes **Payment only**. Billing requires a Stripe account enabled for the upstream private preview and has no CocoaPods, Android, or web implementation.
+Follow the selected package's setup guide for its native permissions, wallet settings, or web dependencies. Install `stripe-pwa-elements@^5.3.0` for Web Payment and register its components during startup. See the [web quick start](packages/payment/docs/vanilla-js.md). The React provider is optional and initializes **Payment only**. Billing requires a Stripe account enabled for the upstream private preview and has no CocoaPods, Android, or web implementation.
 
 For Capacitor v7, use plugin v7. This branch targets Capacitor 9.0.0 or later. Use the matching v8 release for Capacitor 8.
 
@@ -52,7 +52,7 @@ For Capacitor v7, use plugin v7. This branch targets Capacitor 9.0.0 or later. U
 
 | Package  | Android minimum | iOS minimum                                  | Default Stripe Android SDK | Default Stripe iOS SDK                                                                      | Web SDK                                   |
 | -------- | --------------- | -------------------------------------------- | -------------------------- | ------------------------------------------------------------------------------------------- | ----------------------------------------- |
-| Payment  | API 26          | 16.0                                         | 23.26.x                    | SPM 26.16.1 / CocoaPods 26.15.0                                                             | stripe-pwa-elements 4.1.4 (Stripe.js 9.x) |
+| Payment  | API 26          | 16.0                                         | 23.26.x                    | SPM 26.16.1 / CocoaPods 26.15.0                                                             | stripe-pwa-elements 5.3.0 (Stripe.js 10.x) |
 | Identity | API 26          | 16.0                                         | 23.26.x                    | SPM 26.16.1 / CocoaPods 26.15.0                                                             | Stripe.js 10.4.x                          |
 | Terminal | API 26          | 16.0; Tap to Pay has additional requirements | 6.0.x                      | SPM 6.0.0 / CocoaPods 5.8.0                                                                 | terminal-js 0.26.x                        |
 | Billing  | Unsupported     | 16.0, SPM only                               | —                          | Pinned experimental revision; see [integration guide](packages/billing/docs/integration.md) | Unsupported                               |
@@ -63,7 +63,7 @@ Optional Android SDK overrides are `stripeAndroidVersion` (Payment), `identityVe
 
 Payment and Identity use Stripe iOS 26.16.1 with Swift Package Manager. CocoaPods resolves 26.15.0, the [last Stripe iOS release distributed through CocoaPods](https://github.com/stripe/stripe-ios/blob/26.15.1/CHANGELOG.md). Terminal uses SDK 6.0 on Android and Swift Package Manager. Existing CocoaPods integrations use Terminal 5.8.0. See the [Stripe Terminal migration guide](https://docs.stripe.com/terminal/references/sdk-migration-guide).
 
-Identity supports Stripe.js 10.4 and 9.17. The Payment web dialogs and wallets use the Stripe instance supplied by stripe-pwa-elements 4.1.4, which depends on Stripe.js 9.x for its Payment Request Button. Apps using both plugins on one page should install `@stripe/stripe-js@^9.17.0` as the Angular demo does, so both flows use the same browser script. [Stripe.js 10 removed that button](https://github.com/stripe/stripe-js/releases/tag/v10.0.0).
+Payment upgrades Stripe.js from 9.x to 10.x. Stripe.js 10 removes the `paymentRequestButton` Element. The plugin’s Apple Pay and Google Pay flows use the underlying `stripe.paymentRequest()` API. The Angular demo uses a single `@stripe/stripe-js@^10.4.0` installation for both Identity and the Payment web components.
 
 ### Existing CocoaPods projects
 

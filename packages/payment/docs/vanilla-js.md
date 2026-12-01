@@ -7,7 +7,7 @@ scrollActiveLine: []
 Web uses `stripe-pwa-elements` custom elements. Install the compatible peer dependencies and register the elements once during bootstrap, before you present Stripe UI.
 
 ```bash
-npm install stripe-pwa-elements@^4.1.4
+npm install stripe-pwa-elements@^5.3.0
 ```
 
 ```ts
