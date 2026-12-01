@@ -14,9 +14,9 @@ npm install --save-exact @capacitor-community/stripe@9.0.0-0
 npx cap sync
 ```
 
-For a Capacitor 8 app, install the v8 plugin with `npm install @capacitor-community/stripe@8`, then run the same sync command.
+For a Capacitor 8 app, install the v8 plugin with `npm install @capacitor-community/stripe@8`, then run the same sync command. For web payments, Payment 8.4.0 uses `stripe-pwa-elements@^4.1.0` and `@stripe/stripe-js@^9.17.0`.
 
-Requires iOS 16+ or Android API 26+. Web requires `stripe-pwa-elements@^5.3.0` for its card and wallet dialogs. Wallet availability depends on the platform and device.
+Requires iOS 16+ or Android API 26+. Web on v9 requires `stripe-pwa-elements@^5.3.0` for its card and wallet dialogs. Wallet availability depends on the platform and device.
 
 ## Usage
 

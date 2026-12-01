@@ -46,7 +46,7 @@ For a Capacitor 9 app, run the command for each integration you use. These comma
 | [Terminal setup](packages/terminal/docs/configuration.md) | `npm install --save-exact @capacitor-community/stripe-terminal@9.0.0-0` | `npm install @capacitor-community/stripe-terminal@8` |
 | [Billing setup](packages/billing/docs/integration.md) | `npm install --save-exact @capacitor-community/stripe-billing@9.0.0-0` | `npm install @capacitor-community/stripe-billing@8` |
 
-For web payments, also install `stripe-pwa-elements@^5.3.0` and register its components at startup. The React provider initializes Payment only. [Web Payment setup](packages/payment/docs/vanilla-js.md)
+For web payments on Capacitor 9, also install `stripe-pwa-elements@^5.3.0` and register its components at startup. Payment 8.4.0 uses `stripe-pwa-elements@^4.1.0` and `@stripe/stripe-js@^9.17.0`. The React provider initializes Payment only. [Web Payment setup](packages/payment/docs/vanilla-js.md)
 
 After installing your selected packages, run `npx cap sync` once for your native projects. For an iOS-only Billing app, run `npx cap sync ios`. Billing requires Swift Package Manager and a Stripe account with BillingSDK private preview access.
 
