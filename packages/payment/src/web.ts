@@ -1,5 +1,4 @@
 import { WebPlugin } from '@capacitor/core';
-import type { Stripe, StripeCardNumberElement } from '@stripe/stripe-js';
 import type { Components } from 'stripe-pwa-elements';
 import type { FormSubmitEvent } from 'stripe-pwa-elements/dist/types/interfaces';
 import type { HTMLStencilElement } from 'stripe-pwa-elements/dist/types/stencil-public-runtime';
@@ -28,8 +27,8 @@ export class StripeWeb extends WebPlugin implements StripePlugin {
   private stripeAccount: string | undefined;
   private cardElementModal: StripeCardElementModal | undefined;
 
-  private flowStripe: Stripe | undefined;
-  private flowCardNumberElement: StripeCardNumberElement | undefined;
+  private flowStripe: FormSubmitEvent['stripe'] | undefined;
+  private flowCardNumberElement: FormSubmitEvent['cardNumberElement'] | undefined;
 
   private requestApplePay: StripeRequestButton | undefined;
   private requestApplePayOptions: CreateApplePayOption | undefined;
@@ -183,7 +182,7 @@ export class StripeWeb extends WebPlugin implements StripePlugin {
       throw new Error();
     }
 
-    this.flowStripe = stripe as Stripe;
+    this.flowStripe = stripe;
     this.flowCardNumberElement = cardNumberElement;
     await this.cardElementModal.updateProgress('');
     this.cardElementModal.open = false;

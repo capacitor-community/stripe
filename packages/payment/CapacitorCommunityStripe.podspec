@@ -18,7 +18,7 @@ Pod::Spec.new do |s|
     embedded.dependency 'CapacitorCommunityStripe/Core'
     embedded.dependency 'WebViewNativeUIEngine', '1.1.0'
   end
-  s.ios.deployment_target = '15.0'
+  s.ios.deployment_target = '16.0'
   s.dependency 'Capacitor'
   s.dependency 'StripePaymentSheet', '~> 26.15.0'
   s.dependency 'StripeApplePay', '~> 26.15.0'

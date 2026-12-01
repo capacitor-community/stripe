@@ -27,10 +27,10 @@ Register result listeners in the same startup path. See [Event Listeners](https:
 
 ## Web
 
-Install `@stripe/stripe-js@^9.17.0` and `stripe-pwa-elements@^4.1.0`, then call `defineCustomElements()` once after Angular bootstraps.
+Install `stripe-pwa-elements@^5.3.0`, then call `defineCustomElements()` once after Angular bootstraps.
 
 ```bash
-npm install @stripe/stripe-js@^9.17.0 stripe-pwa-elements@^4.1.0
+npm install stripe-pwa-elements@^5.3.0
 ```
 
 ```ts:src/main.ts

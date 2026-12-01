@@ -36,7 +36,7 @@ export interface BuyButton {
   currency: string;
 }
 
-/** Experimental, iOS 15+ and Swift Package Manager only. Android/web are unsupported. */
+/** Experimental, iOS 16+ and Swift Package Manager only. Android/web are unsupported. */
 export interface StripeBillingPlugin {
   /** Register customerSessionRequested before initialization. Call reset before changing users. */
   initialize(options: InitializeOptions): Promise<void>;

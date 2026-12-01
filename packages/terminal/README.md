@@ -1,6 +1,6 @@
 # @capacitor-community/stripe-terminal
 
-In-person payments with Stripe Terminal for Capacitor 8 applications.
+In-person payments with Stripe Terminal for Capacitor 9 applications.
 
 <!-- rdlabo-docs-omit -->
 
@@ -10,11 +10,13 @@ In-person payments with Stripe Terminal for Capacitor 8 applications.
 ## Install
 
 ```sh
-npm install @capacitor-community/stripe-terminal
+npm install --save-exact @capacitor-community/stripe-terminal@9.0.0-0
 npx cap sync
 ```
 
-Requires iOS 15+ or Android API 26+. Web supports Internet readers only. Tap to Pay has additional device, OS, entitlement, country, and account requirements.
+For a Capacitor 8 app, install the v8 plugin with `npm install @capacitor-community/stripe-terminal@8`, then run the same sync command.
+
+Requires iOS 16+ or Android API 26+. Web supports Internet readers only. Tap to Pay has additional device, OS, entitlement, country, and account requirements.
 
 Follow [Configuration](docs/configuration.md) for iOS location/Bluetooth usage descriptions, Android permissions, runtime location access, and supported connection types. Installing the plugin alone does not configure your host app or register a reader.
 

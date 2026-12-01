@@ -4,20 +4,22 @@ code: []
 scrollActiveLine: []
 ---
 
-Install `@capacitor-community/stripe` and synchronize the native projects. Capacitor 8 registers the plugin automatically, so you do not edit `MainActivity` or add a manual `registerPlugin` call.
+Install `@capacitor-community/stripe` and synchronize the native projects. Capacitor 9 registers the plugin automatically, so you do not edit `MainActivity` or add a manual `registerPlugin` call.
 
 ```bash
-npm install @capacitor-community/stripe
+npm install --save-exact @capacitor-community/stripe@9.0.0-0
 npx cap sync
 ```
 
-This guide targets plugin v8 with Capacitor 8. Web also needs the compatible `@stripe/stripe-js` and `stripe-pwa-elements` peer dependencies. Keep the Stripe secret key on your server only. See [Server Integration](https://docs.rdlabo.dev/projects/capacitor-stripe/docs/server-integration).
+For a Capacitor 8 app, install the v8 plugin with `npm install @capacitor-community/stripe@8`, then run the same sync command. For web payments, Payment 8.4.0 uses `stripe-pwa-elements@^4.1.0` and `@stripe/stripe-js@^9.17.0`.
+
+This guide targets the Capacitor 9 version of the plugin. Web requires the `stripe-pwa-elements` peer dependency. Keep the Stripe secret key on your server only. See [Server Integration](https://docs.rdlabo.dev/projects/capacitor-stripe/docs/server-integration).
 
 | Requirement             | Minimum |
 | ----------------------- | ------- |
-| Capacitor               | 8       |
-| iOS                     | 15.0    |
-| Android `minSdkVersion` | 24      |
+| Capacitor               | 9       |
+| iOS                     | 16.0    |
+| Android `minSdkVersion` | 26      |
 
 ## Android configuration
 
@@ -42,7 +44,7 @@ For PayPal, 3D Secure, and other redirect-based payment methods, register a cust
 
 ## Web configuration
 
-Install `@stripe/stripe-js@^9.17.0` and `stripe-pwa-elements@^4.1.0`, then call `defineCustomElements()` once during bootstrap. Serve the app over HTTPS in development and production.
+For v9, install `stripe-pwa-elements@^5.3.0`, then call `defineCustomElements()` once during bootstrap. Serve the app over HTTPS in development and production.
 
 - [Vanilla JS Quick start](https://docs.rdlabo.dev/projects/capacitor-stripe/docs/vanilla-js)
 - [Angular Quick start](https://docs.rdlabo.dev/projects/capacitor-stripe/docs/angular)

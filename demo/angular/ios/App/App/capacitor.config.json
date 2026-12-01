@@ -4,8 +4,8 @@
 	"webDir": "www/browser",
 	"packageClassList": [
 		"StripePlugin",
+		"StripeBillingPlugin",
 		"StripeIdentityPlugin",
-		"StripeTerminalPlugin",
-		"StripeBillingPlugin"
+		"StripeTerminalPlugin"
 	]
 }

@@ -7,19 +7,21 @@ scrollActiveLine: []
 Install Stripe Terminal and synchronize the native Capacitor projects.
 
 ```bash
-npm install @capacitor-community/stripe-terminal
+npm install --save-exact @capacitor-community/stripe-terminal@9.0.0-0
 npx cap sync
 ```
 
-This guide targets plugin v8 with Capacitor 8. Official demos:
+For a Capacitor 8 app, install the v8 plugin with `npm install @capacitor-community/stripe-terminal@8`, then run the same sync command.
+
+This guide targets plugin v9 with Capacitor 9. Official demos:
 
 - [Tap to Pay / Internet / Bluetooth](https://github.com/capacitor-community/stripe/tree/main/demo/angular)
 - [Apps on Devices](https://github.com/capacitor-community/stripe/tree/main/demo/app-on-devices)
 
 | Requirement             | Minimum |
 | ----------------------- | ------- |
-| Capacitor               | 8       |
-| iOS                     | 15.0    |
+| Capacitor               | 9.0.0   |
+| iOS                     | 16.0    |
 | Android `minSdkVersion` | 26      |
 
 ## Platform and connection types
@@ -36,6 +38,8 @@ This guide targets plugin v8 with Capacitor 8. Official demos:
 | `Simulated`            | No                                | Unimplemented as a discover type | Treated as Bluetooth discovery |
 
 On every platform, pass `isTest: true` to `initialize` when you want simulated readers for a **supported** connection type. Do not rely on `TerminalConnectTypes.Simulated` on iOS or web; use `Internet`, `Bluetooth`, or `TapToPay` with `isTest: true` instead.
+
+With Terminal SDK 6, `setSimulatorConfiguration({ update })` applies the scenario to the next simulated Bluetooth or USB connection (also Tap to Pay on iOS). Configure it before connecting. Reader-update settings are omitted for physical readers. Android Tap to Pay uses the system theme unless you set `darkMode`.
 
 Web `discoverReaders` rejects with an unavailable error for any type other than `Internet`.
 
@@ -70,13 +74,13 @@ No additional steps are necessary. Only Internet readers are available.
 
 ## iOS configuration
 
-Configure the host app as required by the [Stripe Terminal iOS SDK](https://github.com/stripe/stripe-terminal-ios/tree/5.8.0#configure-your-app):
+Configure the host app as required by the [Stripe Terminal iOS SDK](https://github.com/stripe/stripe-terminal-ios/tree/6.0.0#configure-your-app):
 
 - Add `NSLocationWhenInUseUsageDescription` to `Info.plist` and enable location access so payments can be processed.
 - Add `NSBluetoothAlwaysUsageDescription` with an explanation of reader connectivity.
 - If the app must keep a Bluetooth reader connected in the background, include `bluetooth-central` in the `UIBackgroundModes` array.
 
-Tap to Pay additionally requires Apple's entitlement and a supported physical device, OS, country, and Stripe account. The package's iOS 15 minimum does not imply Tap to Pay availability. Follow the [Tap to Pay guide](https://docs.rdlabo.dev/projects/capacitor-stripe-terminal/docs/tap-to-pay) before using a real device.
+Tap to Pay additionally requires Apple's entitlement and a supported physical device, OS, country, and Stripe account. The package's iOS 16 minimum does not imply Tap to Pay availability. Follow the [Tap to Pay guide](https://docs.rdlabo.dev/projects/capacitor-stripe-terminal/docs/tap-to-pay) before using a real device.
 
 USB, HandOff, and `setTapToPayUxConfiguration` are unimplemented on iOS.
 

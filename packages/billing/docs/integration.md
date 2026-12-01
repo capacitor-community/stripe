@@ -2,6 +2,17 @@
 
 This package wraps [Stripe's experimental BillingSDK](https://docs.stripe.com/billing/subscriptions/manage-ios). Use an account enabled for the preview. Confirm purchase eligibility and applicable App Store requirements for your app and storefront before enabling checkout.
 
+## Install on iOS
+
+Use Swift Package Manager with Capacitor 9 and iOS 16 or later.
+
+```sh
+npm install --save-exact @capacitor-community/stripe-billing@9.0.0-0
+npx cap sync ios
+```
+
+For a Capacitor 8 app, install the v8 plugin with `npm install @capacitor-community/stripe-billing@8`, then run the same sync command.
+
 ## Backend responsibilities
 
 Authenticate the app user, find their Stripe Customer on the server, and create a **fresh Customer Session** whenever `customerSessionRequested` fires. Never accept the Customer ID from an untrusted client, embed a Stripe secret API key in the app, log the returned secret, or reuse Customer Session secrets between requests.
