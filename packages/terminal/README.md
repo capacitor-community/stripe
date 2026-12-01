@@ -10,7 +10,7 @@ In-person payments with Stripe Terminal for Capacitor 9 applications.
 ## Install
 
 ```sh
-npm install @capacitor-community/stripe-terminal
+npm install @capacitor-community/stripe-terminal@next
 npx cap sync
 ```
 

@@ -37,16 +37,16 @@ Keep Stripe secret keys on the backend. A device's completed/presented result up
 
 ## Install and configure
 
-Install the plugin release that matches your Capacitor major version. For example, once plugin v9 is published:
+For the Capacitor 9 prerelease, install the plugin from the `next` channel:
 
 ```sh
-npm install @capacitor-community/stripe@9
+npm install @capacitor-community/stripe@next
 npx cap sync
 ```
 
 Follow the selected package's setup guide for its native permissions, wallet settings, or web dependencies. Install `stripe-pwa-elements@^4.1.4` for Web Payment and register its components during startup. See the [web quick start](packages/payment/docs/vanilla-js.md). The React provider is optional and initializes **Payment only**. Billing requires a Stripe account enabled for the upstream private preview and has no CocoaPods, Android, or web implementation.
 
-For Capacitor v7, use plugin v7. This branch targets Capacitor 9.0.0-rc.1 or later. Use the matching v8 release for Capacitor 8.
+For Capacitor v7, use plugin v7. This branch targets Capacitor 9.0.0 or later. Use the matching v8 release for Capacitor 8.
 
 ## Platform and SDK requirements
 

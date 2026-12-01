@@ -10,7 +10,7 @@ let package = Package(
             targets: ["StripePlugin"])
     ],
     dependencies: [
-        .package(url: "https://github.com/ionic-team/capacitor.git", from: "9.0.0-rc.1"),
+        .package(url: "https://github.com/ionic-team/capacitor.git", from: "9.0.0"),
         .package(url: "https://github.com/stripe/stripe-ios-spm.git", .upToNextMinor(from: "26.16.1"))
     ],
     targets: [

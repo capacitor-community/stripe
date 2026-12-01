@@ -5,7 +5,7 @@ Experimental, optional Stripe BillingSDK integration for **iOS 16+ / Capacitor 9
 ## Installation
 
 ```sh
-npm install @capacitor-community/stripe-billing
+npm install @capacitor-community/stripe-billing@next
 npx cap sync ios
 ```
 
