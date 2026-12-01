@@ -37,16 +37,20 @@ Keep Stripe secret keys on the backend. A device's completed/presented result up
 
 ## Install and configure
 
-For the Capacitor 9 prerelease, install the plugin from the `next` channel:
+For a Capacitor 9 app, run the command for each integration you use. These commands pin the plugin prerelease `9.0.0-0`. The `next` tag tracks subsequent prereleases.
 
-```sh
-npm install @capacitor-community/stripe@next
-npx cap sync
-```
+| Integration | Capacitor 9 prerelease | Capacitor 8 |
+| --- | --- | --- |
+| [Payment setup](packages/payment/docs/configuration.md) | `npm install --save-exact @capacitor-community/stripe@9.0.0-0` | `npm install @capacitor-community/stripe@8` |
+| [Identity setup](packages/identity/docs/configuration.md) | `npm install --save-exact @capacitor-community/stripe-identity@9.0.0-0` | `npm install @capacitor-community/stripe-identity@8` |
+| [Terminal setup](packages/terminal/docs/configuration.md) | `npm install --save-exact @capacitor-community/stripe-terminal@9.0.0-0` | `npm install @capacitor-community/stripe-terminal@8` |
+| [Billing setup](packages/billing/docs/integration.md) | `npm install --save-exact @capacitor-community/stripe-billing@9.0.0-0` | `npm install @capacitor-community/stripe-billing@8` |
 
-Follow the selected package's setup guide for its native permissions, wallet settings, or web dependencies. Install `stripe-pwa-elements@^5.3.0` for Web Payment and register its components during startup. See the [web quick start](packages/payment/docs/vanilla-js.md). The React provider is optional and initializes **Payment only**. Billing requires a Stripe account enabled for the upstream private preview and has no CocoaPods, Android, or web implementation.
+For web payments on Capacitor 9, also install `stripe-pwa-elements@^5.3.0` and register its components at startup. Payment 8.4.0 uses `stripe-pwa-elements@^4.1.0` and `@stripe/stripe-js@^9.17.0`. The React provider initializes Payment only. [Web Payment setup](packages/payment/docs/vanilla-js.md)
 
-For Capacitor v7, use plugin v7. This branch targets Capacitor 9.0.0 or later. Use the matching v8 release for Capacitor 8.
+After installing your selected packages, run `npx cap sync` once for your native projects. For an iOS-only Billing app, run `npx cap sync ios`. Billing requires Swift Package Manager and a Stripe account with BillingSDK private preview access.
+
+For Capacitor 8 apps, use the v8 packages. For Capacitor 7 apps, Payment, Identity, and Terminal have v7 releases. Billing starts at v8.3.0.
 
 ## Platform and SDK requirements
 

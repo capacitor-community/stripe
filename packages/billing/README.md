@@ -5,9 +5,11 @@ Experimental, optional Stripe BillingSDK integration for **iOS 16+ / Capacitor 9
 ## Installation
 
 ```sh
-npm install @capacitor-community/stripe-billing@next
+npm install --save-exact @capacitor-community/stripe-billing@9.0.0-0
 npx cap sync ios
 ```
+
+For a Capacitor 8 app, install the v8 plugin with `npm install @capacitor-community/stripe-billing@8`, then run the same sync command.
 
 Use **Swift Package Manager**. The upstream SDK does not ship a CocoaPods specification; CocoaPods, Android, and web are not supported by this package. Guard calls with `Capacitor.getPlatform() === 'ios'`. Unsupported platforms reject calls as unimplemented.
 
