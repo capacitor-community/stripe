@@ -27,7 +27,7 @@ export default App;
 The provider initializes Payment only. Initialize Identity, Terminal, or Billing separately if your application uses them. For web builds, install the compatible peers:
 
 ```sh
-npm install stripe-pwa-elements@^4.1.4
+npm install stripe-pwa-elements@^5.3.0
 ```
 
 ## Use the Stripe client

@@ -42,7 +42,7 @@ For PayPal, 3D Secure, and other redirect-based payment methods, register a cust
 
 ## Web configuration
 
-Install `stripe-pwa-elements@^4.1.4`, then call `defineCustomElements()` once during bootstrap. Serve the app over HTTPS in development and production.
+Install `stripe-pwa-elements@^5.3.0`, then call `defineCustomElements()` once during bootstrap. Serve the app over HTTPS in development and production.
 
 - [Vanilla JS Quick start](https://docs.rdlabo.dev/projects/capacitor-stripe/docs/vanilla-js)
 - [Angular Quick start](https://docs.rdlabo.dev/projects/capacitor-stripe/docs/angular)

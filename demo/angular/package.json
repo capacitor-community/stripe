@@ -29,9 +29,9 @@
     "@capacitor/core": "9.0.0",
     "@capacitor/ios": "9.0.0",
     "@ionic/angular": "^8.8.18",
+    "@stripe/stripe-js": "^10.4.0",
     "rxjs": "~7.8.0",
-    "@stripe/stripe-js": "^9.17.0",
-    "stripe-pwa-elements": "^4.1.4",
+    "stripe-pwa-elements": "^5.3.0",
     "tslib": "^2.3.0"
   },
   "devDependencies": {
