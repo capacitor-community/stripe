@@ -1,6 +1,6 @@
 {
   "name": "@capacitor-community/stripe-billing",
-  "version": "9.0.0-0",
+  "version": "9.0.0",
   "engines": {
     "node": ">=24.0.0"
   },
