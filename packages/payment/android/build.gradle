@@ -16,12 +16,16 @@ buildscript {
     }
     dependencies {
         classpath 'com.android.tools.build:gradle:9.4.1'
+        classpath "org.jetbrains.kotlin:compose-compiler-gradle-plugin:2.2.10"
     }
 }
 
 apply plugin: 'com.android.library'
 
+apply plugin: 'org.jetbrains.kotlin.plugin.compose'
+
 android {
+    buildFeatures { compose = true }
     namespace = "com.getcapacitor.community.stripe"
     compileSdk = rootProject.hasProperty('compileSdkVersion') ? rootProject.ext.compileSdkVersion : 37
     defaultConfig {
@@ -61,8 +65,10 @@ repositories {
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
     implementation project(':capacitor-android')
+    implementation 'io.github.webview-native-ui:engine:1.2.0'
     implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
     testImplementation "junit:junit:$junitVersion"
+    testImplementation 'org.mockito:mockito-core:5.20.0'
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
 

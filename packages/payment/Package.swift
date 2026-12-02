@@ -11,6 +11,7 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/ionic-team/capacitor.git", from: "9.0.0"),
+        .package(url: "https://github.com/webview-native-ui/engine.git", exact: "1.2.0"),
         .package(url: "https://github.com/stripe/stripe-ios-spm.git", .upToNextMinor(from: "26.16.1"))
     ],
     targets: [
@@ -18,6 +19,7 @@ let package = Package(
             name: "StripePlugin",
             dependencies: [
                 .product(name: "Capacitor", package: "capacitor"),
+                .product(name: "WebViewNativeUIEngine", package: "engine"),
                 .product(name: "StripePaymentSheet", package: "stripe-ios-spm"),
                 .product(name: "StripeApplePay", package: "stripe-ios-spm")
             ],
