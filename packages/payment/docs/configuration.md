@@ -7,7 +7,7 @@ scrollActiveLine: []
 Install `@capacitor-community/stripe` and synchronize the native projects. Capacitor 9 registers the plugin automatically, so you do not edit `MainActivity` or add a manual `registerPlugin` call.
 
 ```bash
-npm install --save-exact @capacitor-community/stripe@9.0.0-0
+npm install --save-exact @capacitor-community/stripe@9.0.0
 npx cap sync
 ```
 
@@ -20,6 +20,8 @@ This guide targets the Capacitor 9 version of the plugin. Web requires the `stri
 | Capacitor               | 9       |
 | iOS                     | 16.0    |
 | Android `minSdkVersion` | 26      |
+
+For a custom checkout on iOS or Android, follow the [Embedded Payment Element guide](embedded-payment-element.md) for CocoaPods setup, mounting, and clipping the selector to the available screen area.
 
 ## Android configuration
 

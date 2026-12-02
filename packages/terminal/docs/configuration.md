@@ -7,7 +7,7 @@ scrollActiveLine: []
 Install Stripe Terminal and synchronize the native Capacitor projects.
 
 ```bash
-npm install --save-exact @capacitor-community/stripe-terminal@9.0.0-0
+npm install --save-exact @capacitor-community/stripe-terminal@9.0.0
 npx cap sync
 ```
 

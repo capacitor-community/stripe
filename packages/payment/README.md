@@ -10,7 +10,7 @@ In-app payments with PaymentSheet, PaymentFlow, Apple Pay, and Google Pay for Ca
 ## Install
 
 ```bash
-npm install --save-exact @capacitor-community/stripe@9.0.0-0
+npm install --save-exact @capacitor-community/stripe@9.0.0
 npx cap sync
 ```
 
@@ -22,7 +22,7 @@ Requires iOS 16+ or Android API 26+. Web on v9 requires `stripe-pwa-elements@^5.
 
 See [Configuration](https://docs.rdlabo.dev/projects/capacitor-stripe/docs/configuration) to install the plugin, then [PaymentSheet](https://docs.rdlabo.dev/projects/capacitor-stripe/docs/payment-sheet), [PaymentFlow](https://docs.rdlabo.dev/projects/capacitor-stripe/docs/payment-flow), [Apple Pay](https://docs.rdlabo.dev/projects/capacitor-stripe/docs/apple-pay), and [Google Pay](https://docs.rdlabo.dev/projects/capacitor-stripe/docs/google-pay).
 
-For a custom order screen on iOS or Android, [embed the native payment method selector](docs/embedded-payment-element.md) alongside your own order summary and pay button.
+For a custom order screen on iOS or Android, [embed the native payment method selector](docs/embedded-payment-element.md) alongside your own order summary and pay button. Pass `visibleArea` to keep the selector and its touch targets clear of fixed headers and tab bars. Call `destroy()` when leaving the checkout screen.
 
 Your backend creates the PaymentIntent or SetupIntent, chooses the Customer, and verifies webhooks before fulfillment. Your app receives client-safe credentials, initializes Payment, creates its selected UI, and presents it. See [Server Integration](docs/server-integration.md) and [Initialize](docs/initialize.md). Installing Payment does not initialize Identity, Terminal, or Billing.
 

@@ -7,7 +7,7 @@ This package wraps [Stripe's experimental BillingSDK](https://docs.stripe.com/bi
 Use Swift Package Manager with Capacitor 9 and iOS 16 or later.
 
 ```sh
-npm install --save-exact @capacitor-community/stripe-billing@9.0.0-0
+npm install --save-exact @capacitor-community/stripe-billing@9.0.0
 npx cap sync ios
 ```
 

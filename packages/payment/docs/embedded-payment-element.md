@@ -4,7 +4,7 @@ Use Stripe’s native Embedded Payment Element in an iOS or Android app when the
 
 ## Install
 
-Android and Swift Package Manager use the Engine dependency supplied by the plugin. CocoaPods users who want embedded checkout must install the matching local pod as well:
+Payment 9.0.0 uses WebView Native UI Engine 1.2.0, which supports Capacitor 9. Android and Swift Package Manager resolve the matching native dependency automatically. CocoaPods users who want embedded checkout must install the matching local pod as well:
 
 ```sh
 npm install --save-exact @webview-native-ui/engine@1.2.0

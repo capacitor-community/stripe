@@ -18,10 +18,12 @@ Each package is independent. Install the integrations your app uses; installing 
 
 | Package                                                     | Use it for                                                               | Platforms                                         | Start here                                                  |
 | ----------------------------------------------------------- | ------------------------------------------------------------------------ | ------------------------------------------------- | ----------------------------------------------------------- |
-| [`@capacitor-community/stripe`](packages/payment)           | In-app payments with PaymentSheet, PaymentFlow, Apple Pay, or Google Pay | iOS, Android, web; wallet support varies          | [Payment setup](packages/payment/docs/configuration.md)     |
+| [`@capacitor-community/stripe`](packages/payment)           | PaymentSheet, PaymentFlow, Embedded Payment Element, Apple Pay, or Google Pay | iOS, Android, web; wallet support varies          | [Payment setup](packages/payment/docs/configuration.md)     |
 | [`@capacitor-community/stripe-identity`](packages/identity) | Identity document collection and verification UI                         | iOS, Android, web                                 | [Identity setup](packages/identity/docs/configuration.md)   |
 | [`@capacitor-community/stripe-terminal`](packages/terminal) | In-person payments with readers or Tap to Pay                            | iOS, Android; Internet readers only on web        | [Terminal setup](packages/terminal/docs/configuration.md)   |
 | [`@capacitor-community/stripe-billing`](packages/billing)   | Subscription buy buttons, Customer Portal, and entitlements              | Experimental: iOS with Swift Package Manager only | [Billing integration](packages/billing/docs/integration.md) |
+
+For an iOS or Android checkout with your own order summary and pay button, use the [Embedded Payment Element](packages/payment/docs/embedded-payment-element.md). Its `visibleArea` option keeps the selector and its touch targets between your app bars.
 
 Payment can confirm a PaymentIntent created by your subscription backend. Billing is the separate integration for Stripe's subscription buy buttons, portal, and entitlement APIs; it is not required just to use PaymentSheet.
 
@@ -37,14 +39,14 @@ Keep Stripe secret keys on the backend. A device's completed/presented result up
 
 ## Install and configure
 
-For a Capacitor 9 app, run the command for each integration you use. These commands pin the plugin prerelease `9.0.0-0`. The `next` tag tracks subsequent prereleases.
+For a Capacitor 9 app, install version 9.0.0 of each integration you use.
 
-| Integration | Capacitor 9 prerelease | Capacitor 8 |
+| Integration | Capacitor 9 | Capacitor 8 |
 | --- | --- | --- |
-| [Payment setup](packages/payment/docs/configuration.md) | `npm install --save-exact @capacitor-community/stripe@9.0.0-0` | `npm install @capacitor-community/stripe@8` |
-| [Identity setup](packages/identity/docs/configuration.md) | `npm install --save-exact @capacitor-community/stripe-identity@9.0.0-0` | `npm install @capacitor-community/stripe-identity@8` |
-| [Terminal setup](packages/terminal/docs/configuration.md) | `npm install --save-exact @capacitor-community/stripe-terminal@9.0.0-0` | `npm install @capacitor-community/stripe-terminal@8` |
-| [Billing setup](packages/billing/docs/integration.md) | `npm install --save-exact @capacitor-community/stripe-billing@9.0.0-0` | `npm install @capacitor-community/stripe-billing@8` |
+| [Payment setup](packages/payment/docs/configuration.md) | `npm install --save-exact @capacitor-community/stripe@9.0.0` | `npm install @capacitor-community/stripe@8` |
+| [Identity setup](packages/identity/docs/configuration.md) | `npm install --save-exact @capacitor-community/stripe-identity@9.0.0` | `npm install @capacitor-community/stripe-identity@8` |
+| [Terminal setup](packages/terminal/docs/configuration.md) | `npm install --save-exact @capacitor-community/stripe-terminal@9.0.0` | `npm install @capacitor-community/stripe-terminal@8` |
+| [Billing setup](packages/billing/docs/integration.md) | `npm install --save-exact @capacitor-community/stripe-billing@9.0.0` | `npm install @capacitor-community/stripe-billing@8` |
 
 For web payments on Capacitor 9, also install `stripe-pwa-elements@^5.3.0` and register its components at startup. Payment 8.4.0 uses `stripe-pwa-elements@^4.1.0` and `@stripe/stripe-js@^9.17.0`. The React provider initializes Payment only. [Web Payment setup](packages/payment/docs/vanilla-js.md)
 
