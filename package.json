@@ -36,9 +36,6 @@
     "write-pkg": {
       "deepmerge-ts": "^8.0.2"
     },
-    "ws@6": "^6.2.6",
-    "@webview-native-ui/engine": {
-      "@capacitor/core": "$@capacitor/core"
-    }
+    "ws@6": "^6.2.6"
   }
 }

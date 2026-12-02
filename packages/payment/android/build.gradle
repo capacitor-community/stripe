@@ -65,7 +65,7 @@ repositories {
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
     implementation project(':capacitor-android')
-    implementation 'io.github.webview-native-ui:engine:1.1.0'
+    implementation 'io.github.webview-native-ui:engine:1.2.0'
     implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
     testImplementation "junit:junit:$junitVersion"
     testImplementation 'org.mockito:mockito-core:5.20.0'

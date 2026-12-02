@@ -67,9 +67,6 @@
   "overrides": {
     "xcode": {
       "uuid": "^11.1.1"
-    },
-    "@webview-native-ui/engine": {
-      "@capacitor/core": "$@capacitor/core"
     }
   },
   "type": "module"

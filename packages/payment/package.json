@@ -98,6 +98,6 @@
     }
   },
   "dependencies": {
-    "@webview-native-ui/engine": "1.1.0"
+    "@webview-native-ui/engine": "1.2.0"
   }
 }
