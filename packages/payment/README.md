@@ -110,7 +110,7 @@ If the original call still exists, behavior is unchanged: the Promise is settled
 initialize(opts: StripeInitializationOptions) => Promise<void>
 ```
 
-Configures the Stripe SDK. Call this once before using any payment method.
+Configures the Stripe SDK. Call this before using any payment method.
 
 | Param      | Type                                                                                |
 | ---------- | ----------------------------------------------------------------------------------- |
