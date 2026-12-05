@@ -118,7 +118,7 @@ For an open, non-draft PR, an owner or maintainer may comment `/beta` after Vali
 
 Candidate versions use `<base>-beta.pr<PR number>.sha<12-character SHA>`. The workflow verifies the package names and versions, then posts an exact install command for the complete set. A merged PR automatically publishes that set to `beta` after CI succeeds for the merge commit. Direct pushes to `main` do not publish a candidate.
 
-Use the root `npm run release` script for coordinated tagged releases. Stable `vX.Y.Z` tags publish every workspace to `latest`; prerelease tags publish every workspace to `next`. Candidate publishing does not change `latest`. Each package must have npm publishing configured, including its Trusted Publisher for GitHub Actions. See [Contributing](CONTRIBUTING.md) for generated documentation and local checks.
+On the `8.x` branch, run the root release script with the next 8.x version (for example, `npm run release -- 8.4.1`). Stable releases publish all four workspaces to the npm tag `latest-8`. Prereleases use `next-8`. The release workflow writes the workspace versions back to `8.x`. Each package must have npm publishing configured, including its Trusted Publisher for GitHub Actions. See [Contributing](CONTRIBUTING.md) for generated documentation and local checks.
 
 <!-- /rdlabo-docs-omit -->
 
