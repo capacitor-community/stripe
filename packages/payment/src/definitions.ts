@@ -19,7 +19,7 @@ type StripeDefinitions = EmbeddedPaymentElementDefinitions &
 
 export interface StripePlugin extends StripeDefinitions {
   /**
-   * Configures the Stripe SDK. Call this once before using any payment method.
+   * Configures the Stripe SDK. Call this before using any payment method.
    *
    * @since 3.0.0
    */
