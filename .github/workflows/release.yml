@@ -3,7 +3,7 @@ name: Release
 on:
   push:
     tags:
-      - "v*"
+      - "v8.*"
   issue_comment:
     types: [created]
   workflow_dispatch:
@@ -97,10 +97,10 @@ jobs:
             echo "::error::Root package version $PACKAGE_VERSION does not match release tag $VERSION"
             exit 1
           fi
-          if echo "$VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
-            DIST_TAG=latest
-          elif echo "$VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+-[0-9A-Za-z.-]+$'; then
-            DIST_TAG=next
+          if echo "$VERSION" | grep -Eq '^8\.[0-9]+\.[0-9]+$'; then
+            DIST_TAG=latest-8
+          elif echo "$VERSION" | grep -Eq '^8\.[0-9]+\.[0-9]+-[0-9A-Za-z.-]+$'; then
+            DIST_TAG=next-8
           else
             echo "::error::Refusing to publish an invalid release version: $VERSION"
             exit 1
@@ -108,16 +108,16 @@ jobs:
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "dist-tag=$DIST_TAG" >> "$GITHUB_OUTPUT"
 
+      - name: Verify release tag belongs to 8.x
+        run: |
+          git fetch origin refs/heads/8.x:refs/remotes/origin/8.x
+          # np may push only the tag if the branch rejects its version commit.
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/8.x; then
+            test "$(git rev-parse "$GITHUB_SHA^")" = "$(git rev-parse origin/8.x)"
+          fi
+
       - name: Install dependencies
         run: npm ci
-
-      - name: Align the default branch with the release tag
-        env:
-          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
-        run: |
-          git fetch origin "$DEFAULT_BRANCH"
-          git checkout "$DEFAULT_BRANCH"
-          git merge --ff-only "$GITHUB_SHA"
 
       - name: Update all workspace versions
         env:
@@ -145,7 +145,6 @@ jobs:
 
       - name: Commit workspace versions
         env:
-          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
           VERSION: ${{ steps.release.outputs.version }}
         run: |
           git config --local user.email "action@github.com"
@@ -156,7 +155,9 @@ jobs:
           else
             git commit -m "chore: update workspace versions to $VERSION"
           fi
-          git push origin "HEAD:$DEFAULT_BRANCH"
+          if ! git diff --quiet HEAD origin/8.x; then
+            git push origin HEAD:refs/heads/8.x
+          fi
 
       - name: Publish all workspace packages
         env:
