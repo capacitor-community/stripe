@@ -53,10 +53,7 @@ public class StripePlugin: CAPPlugin, CAPBridgedPlugin {
         StripeAPI.defaultPublishableKey = publishableKey
 
         let stripeAccount = call.getString("stripeAccount") ?? ""
-
-        if stripeAccount != "" {
-            STPAPIClient.shared.stripeAccount = stripeAccount
-        }
+        STPAPIClient.shared.stripeAccount = stripeAccount.isEmpty ? nil : stripeAccount
 
         STPAPIClient.shared.appInfo = STPAppInfo(name: "@capacitor-community/stripe", partnerId: nil, version: nil, url: nil)
 

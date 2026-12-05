@@ -4,7 +4,7 @@ code: []
 scrollActiveLine: []
 ---
 
-Import `Stripe` and call `initialize` with a [publishable key](https://dashboard.stripe.com/apikeys). Do this once per JavaScript runtime, before you create or present any payment UI.
+Import `Stripe` and call `initialize` with a [publishable key](https://dashboard.stripe.com/apikeys) before you create or present payment UI in each JavaScript runtime.
 
 ```ts
 import { Stripe } from '@capacitor-community/stripe';
@@ -32,6 +32,8 @@ await Stripe.initialize({
   stripeAccount: 'acct_xxxxxxxxxxxxx',
 });
 ```
+
+On iOS, to switch back to the platform account in the same app session, call `await Stripe.initialize({ publishableKey })` with the platform's publishable key and omit `stripeAccount` before creating the next payment UI.
 
 On Android, Google Pay can also read `com.getcapacitor.community.stripe.stripe_account` from application metadata. See [Google Pay](https://docs.rdlabo.dev/projects/capacitor-stripe/docs/google-pay).
 
