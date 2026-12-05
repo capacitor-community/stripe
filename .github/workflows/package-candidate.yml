@@ -2,17 +2,17 @@ name: Package Candidate
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, 8.x]
     types: [opened, synchronize, reopened, ready_for_review]
   push:
-    branches: [main]
+    branches: [main, 8.x]
 
 permissions:
   contents: read
   pull-requests: read
 
 concurrency:
-  group: package-candidate-${{ github.event.pull_request.head.sha || github.sha }}
+  group: package-candidate-${{ github.base_ref || github.ref_name }}-${{ github.event.pull_request.head.sha || github.sha }}
   cancel-in-progress: true
 
 jobs:
@@ -56,7 +56,7 @@ jobs:
             });
             const merged = pullRequests.find(
               (pullRequest) => pullRequest.merged_at &&
-                pullRequest.base.ref === context.payload.repository.default_branch &&
+                context.ref === `refs/heads/${pullRequest.base.ref}` &&
                 pullRequest.merge_commit_sha === process.env.HEAD_SHA,
             );
             core.setOutput('pr-number', merged ? String(merged.number) : '');
