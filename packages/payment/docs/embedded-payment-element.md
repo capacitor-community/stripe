@@ -4,10 +4,10 @@ Use Stripe’s native Embedded Payment Element in an iOS or Android app when the
 
 ## Install
 
-Payment 9.0.0 uses WebView Native UI Engine 1.2.0, which supports Capacitor 9. Android and Swift Package Manager resolve the matching native dependency automatically. CocoaPods users who want embedded checkout must install the matching local pod as well:
+This version of the payment plugin uses WebView Native UI Engine 1.2.1, which supports Capacitor 9. Android and Swift Package Manager resolve the matching native dependency automatically. CocoaPods users who want embedded checkout must install the matching local pod as well:
 
 ```sh
-npm install --save-exact @webview-native-ui/engine@1.2.0
+npm install --save-exact @webview-native-ui/engine@1.2.1
 ```
 
 Inside the existing app target in the Podfile, after the call to `capacitor_pods`, add these lines and run `npx cap sync ios`. Adjust both paths for a nonstandard project layout.
@@ -19,7 +19,7 @@ pod 'CapacitorCommunityStripe/Embedded', :path => '../../node_modules/@capacitor
 
 ## Ionic overlays
 
-For Ionic apps that present modals, alerts or other overlays above the payment selector, install `@webview-native-ui/engine@1.2.0` as an app dependency and enable overlay tracking once at startup, before presenting any overlays.
+For Ionic apps that present modals, alerts or other overlays above the payment selector, install `@webview-native-ui/engine@1.2.1` as an app dependency and enable overlay tracking once at startup, before presenting any overlays.
 
 ```ts
 import { enableSupportIonicOverlays } from '@webview-native-ui/engine/ionic';
