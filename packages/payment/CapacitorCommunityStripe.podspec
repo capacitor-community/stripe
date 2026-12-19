@@ -16,7 +16,7 @@ Pod::Spec.new do |s|
   end
   s.subspec 'Embedded' do |embedded|
     embedded.dependency 'CapacitorCommunityStripe/Core'
-    embedded.dependency 'WebViewNativeUIEngine', '1.2.1'
+    embedded.dependency 'WebViewNativeUIEngine', '1.2.2'
   end
   s.ios.deployment_target = '16.0'
   s.dependency 'Capacitor'
