@@ -51,8 +51,10 @@ That value is a Stripe Terminal [connection token](https://docs.stripe.com/termi
 The official demo exposes `POST /connection/token` and returns `{ secret }`; adapt its authentication and authorization to your application.
 
 :::message
-The current Android implementation logs the `secret` returned through `tokenProviderEndpoint`, and web logs the options passed to `setConnectionToken`. Avoid endpoint mode on Android until the upstream logging is removed, avoid production web console retention, and update to a fixed plugin release when available.
+On web, the plugin logs the options passed to `setConnectionToken`. Avoid retaining production console logs.
 :::
+
+On Android, calling `initialize` again on the same plugin instance keeps pending token callbacks. If Capacitor creates a new plugin instance, initializing it fails any unanswered JavaScript requests from the previous instance. Future requests use the latest `tokenProviderEndpoint`, or the `RequestedConnectionToken` listener if you omit it. HTTP errors and invalid responses are reported to the Terminal SDK as token failures.
 
 Web `initialize` requires a fresh plugin instance: calling it again after a successful init throws `Stripe Terminal has already been initialized`.
 
