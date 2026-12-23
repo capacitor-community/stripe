@@ -17,7 +17,7 @@
     "build:check": "wrangler deploy --dry-run --outdir dist"
   },
   "dependencies": {
-    "hono": "^4.13.16",
+    "hono": "^4.13.26",
     "stripe": "^23.2.0",
     "zod": "^4.6.6"
   },
