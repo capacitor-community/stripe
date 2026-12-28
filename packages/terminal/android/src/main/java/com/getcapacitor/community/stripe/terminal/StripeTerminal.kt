@@ -17,7 +17,6 @@ import com.getcapacitor.PluginCall
 import com.getcapacitor.community.stripe.terminal.helper.TerminalMappers
 import com.getcapacitor.community.stripe.terminal.models.EventNotifier
 import com.getcapacitor.community.stripe.terminal.models.Executor
-import com.google.android.gms.common.util.BiConsumer
 import com.stripe.stripeterminal.Terminal
 import com.stripe.stripeterminal.Terminal.Companion.init
 import com.stripe.stripeterminal.Terminal.Companion.isInitialized
@@ -76,7 +75,6 @@ class StripeTerminal(
 
     private class DiscoveryToken
 
-    private var tokenProvider: TokenProvider? = null
     private var discoveryCancelable: Cancelable? = null
     private var discoveryToken: DiscoveryToken? = null
     private var collectCancelable: Cancelable? = null
@@ -109,6 +107,7 @@ class StripeTerminal(
             }
         }
 
+        val provider = bindTokenProvider(call)
         activitySupplier.get()
             .runOnUiThread {
                 onCreate((contextSupplier.get().applicationContext as Application))
@@ -131,18 +130,11 @@ class StripeTerminal(
             }
         }
         val logLevel = LogLevel.VERBOSE
-        this.tokenProvider = TokenProvider(
-            this.contextSupplier,
-            call.getString("tokenProviderEndpoint", "")!!,
-            BiConsumer { eventName: String, data: JSObject ->
-                notifyListenersFunction.accept(eventName, data)
-            }
-        )
         if (!isInitialized()) {
             init(
                 contextSupplier.get().applicationContext,
                 logLevel,
-                this.tokenProvider!!,
+                provider,
                 listener,
                 offlineListener = null,
                 localeConfig = LocaleConfig.CardLanguagePreferenceIfAvailable
@@ -151,8 +143,17 @@ class StripeTerminal(
         Terminal.getInstance()
     }
 
+    internal fun bindTokenProvider(call: PluginCall): TokenProvider {
+        TokenProvider.bind(
+            contextSupplier.get(),
+            call.getString("tokenProviderEndpoint", "").orEmpty(),
+            notifyListenersFunction
+        )
+        return TokenProvider
+    }
+
     fun setConnectionToken(call: PluginCall) {
-        tokenProvider!!.setConnectionToken(call)
+        TokenProvider.setConnectionToken(call, notifyListenersFunction)
     }
 
     fun setSimulatorConfiguration(call: PluginCall) {

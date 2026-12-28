@@ -1,85 +1,109 @@
 package com.getcapacitor.community.stripe.terminal
 
 import android.content.Context
-import android.util.Log
-import androidx.core.util.Supplier
+import com.android.volley.Request
 import com.android.volley.Response
+import com.android.volley.VolleyError
 import com.android.volley.toolbox.StringRequest
 import com.android.volley.toolbox.Volley
 import com.getcapacitor.JSObject
 import com.getcapacitor.PluginCall
-import com.google.android.gms.common.util.BiConsumer
+import com.getcapacitor.community.stripe.terminal.models.EventNotifier
 import com.stripe.stripeterminal.external.callable.ConnectionTokenCallback
 import com.stripe.stripeterminal.external.callable.ConnectionTokenProvider
 import com.stripe.stripeterminal.external.models.ConnectionTokenException
 import org.json.JSONException
 import org.json.JSONObject
-import java.util.Objects
+import java.lang.ref.WeakReference
+import java.util.ArrayDeque
 
-class TokenProvider(
-    protected var contextSupplier: Supplier<Context>,
-    protected val tokenProviderEndpoint: String,
-    protected var notifyListenersFunction: BiConsumer<String, JSObject>
-) : ConnectionTokenProvider {
-    private var pendingCallback: ArrayList<ConnectionTokenCallback> = ArrayList()
+// Terminal retains one provider for the process, even when Capacitor recreates the plugin.
+internal object TokenProvider : ConnectionTokenProvider {
+    private data class Binding(
+        val applicationContext: Context,
+        val endpoint: String,
+        val events: WeakReference<EventNotifier>
+    )
 
-    fun setConnectionToken(call: PluginCall) {
-        val token = call.getString("token", "")
-        if (pendingCallback.isNotEmpty()) {
-            val pending = pendingCallback.removeAt(0)
-            if (token == "") {
-                pending.onFailure(ConnectionTokenException("Missing `token` is empty"))
-                call.reject("Missing `token` is empty")
-            } else {
-                pending.onSuccess(token!!)
-                call.resolve()
-            }
-        } else {
+    @Volatile private lateinit var binding: Binding
+    private val queue by lazy { Volley.newRequestQueue(binding.applicationContext) }
+    private val pending = ArrayDeque<ConnectionTokenCallback>()
+
+    fun bind(context: Context, endpoint: String, events: EventNotifier) {
+        val previous = synchronized(this) {
+            val changedOwner = ::binding.isInitialized && binding.events.get() !== events
+            binding = Binding(context.applicationContext, endpoint, WeakReference(events))
+            if (changedOwner) pending.toList().also { pending.clear() } else emptyList()
+        }
+        // Do not invoke SDK callbacks while holding the provider lock.
+        previous.forEach {
+            it.onFailure(ConnectionTokenException("Stripe Terminal plugin was replaced"))
+        }
+    }
+
+    fun setConnectionToken(call: PluginCall, events: EventNotifier) {
+        val callback = synchronized(this) {
+            if (::binding.isInitialized && binding.events.get() === events) pending.poll() else null
+        }
+        if (callback == null) {
             call.reject("Stripe Terminal do not pending fetchConnectionToken")
+            return
+        }
+        val token = call.getString("token", "")
+        if (token.isNullOrBlank()) {
+            callback.onFailure(ConnectionTokenException("Missing `token` is empty"))
+            call.reject("Missing `token` is empty")
+        } else {
+            callback.onSuccess(token)
+            call.resolve()
         }
     }
 
     override fun fetchConnectionToken(callback: ConnectionTokenCallback) {
-        if (this.tokenProviderEndpoint == "") {
-            pendingCallback.add(callback)
-            this.notifyListeners(
-                TerminalEnumEvent.RequestedConnectionToken.webEventName,
-                JSObject()
-            )
-        } else {
-            try {
-                val queue = Volley.newRequestQueue(contextSupplier.get())
-                val postRequest: StringRequest = object : StringRequest(
-                    Method.POST,
-                    this.tokenProviderEndpoint,
-                    Response.Listener { response ->
-                        try {
-                            val jsonObject = JSONObject(response)
-                            Log.d("TokenProvider", jsonObject.getString("secret"))
-                            callback.onSuccess(jsonObject.getString("secret"))
-                        } catch (e: JSONException) {
-                            callback.onFailure(ConnectionTokenException(Objects.requireNonNull(e.localizedMessage)))
-                            throw RuntimeException(e)
-                        }
-                    },
-                    Response.ErrorListener { e -> throw RuntimeException(e) }
-                ) {
-                    //                @Override
-                    //                protected Map<String,String> getParams(){
-                    //                    Map<String,String> params = new HashMap<>();
-                    //                    params.put("word","test");
-                    //                    return params;
-                    //                }
-                }
-
-                queue.add(postRequest)
-            } catch (e: Exception) {
-                callback.onFailure(ConnectionTokenException("Failed to fetch connection token", e))
+        val endpoint: String
+        val events: EventNotifier?
+        synchronized(this) {
+            endpoint = binding.endpoint
+            events = binding.events.get()
+            if (endpoint.isEmpty() && events != null) pending.add(callback)
+        }
+        if (endpoint.isEmpty()) {
+            if (events == null) {
+                callback.onFailure(ConnectionTokenException("Stripe Terminal plugin is unavailable"))
+                return
             }
+            events.accept(TerminalEnumEvent.RequestedConnectionToken.webEventName, JSObject())
+            return
+        }
+
+        try {
+            val response = TokenResponse(callback)
+            val request = StringRequest(Request.Method.POST, endpoint, response, response)
+            request.setShouldCache(false)
+            queue.add(request)
+        } catch (e: Exception) {
+            callback.onFailure(ConnectionTokenException("Failed to fetch connection token", e))
+        }
+    }
+}
+
+internal class TokenResponse(private val callback: ConnectionTokenCallback) :
+    Response.Listener<String>, Response.ErrorListener {
+    override fun onResponse(response: String) {
+        val secret = try {
+            JSONObject(response).opt("secret") as? String
+        } catch (_: JSONException) {
+            // Android JSON exceptions may contain the raw response.
+            null
+        }
+        if (secret.isNullOrBlank()) {
+            callback.onFailure(ConnectionTokenException("Invalid connection token response"))
+        } else {
+            callback.onSuccess(secret)
         }
     }
 
-    protected fun notifyListeners(eventName: String?, data: JSObject?) {
-        notifyListenersFunction.accept(eventName!!, data!!)
+    override fun onErrorResponse(error: VolleyError) {
+        callback.onFailure(ConnectionTokenException("Failed to fetch connection token", error))
     }
 }
