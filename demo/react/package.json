@@ -43,7 +43,7 @@
     ]
   },
   "devDependencies": {
-    "@capacitor/cli": "9.0.0",
+    "@capacitor/cli": "9.2.1",
     "@eslint/js": "^9.39.5",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^13.3.0",
